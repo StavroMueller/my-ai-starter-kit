@@ -8,7 +8,7 @@ metadata:
 # House rules
 
 You interview the owner of a project and turn the answers into rule files an agent reads on every
-run. The deliverable is four files and the checks that enforce them:
+run. The deliverable is four rule files, a prose checker and a convention audit:
 
 | File | Holds |
 | --- | --- |
@@ -17,6 +17,7 @@ run. The deliverable is four files and the checks that enforce them:
 | `PRODUCT.md` | Who uses the product, voice, every on-screen copy ban, rulings the code obeys |
 | `DESIGN.md` | Tokens, type, named design rules, do and do not |
 | `tools/copy-check/` | The prose checker, with the project's own banned words |
+| `.claude/skills/holocron-audit/` | The convention audit, with a checklist built from the code answers |
 
 The questions come from rulings recorded in four projects, most of them written after the owner
 rejected a piece of work.
@@ -134,10 +135,15 @@ Follow `references/gates.md`:
 
 1. Copy `scripts/copy-check.mjs` to `tools/copy-check/check.mjs` and write the project's banned
    words to `tools/copy-check/house-words.json`.
-2. Add the lint rules, guard tests and hooks that the chosen rules call for, in the project's own
+2. Copy the `holocron-audit` skill from this kit into the project's `.claude/skills/`. Rewrite
+   `conventions.md` from the code answers: delete each section whose condition is false, delete
+   each entry the owner struck, add the project's own entries, and fill "Borrowed idioms" for the
+   project's language. Skip this step when the code rule set is out of scope.
+3. Add the lint rules, guard tests and hooks that the chosen rules call for, in the project's own
    stack.
-3. Add the checks to the pull request workflow.
-4. Run every gate you installed and show the output. A gate that fails on code that already
+4. Add the checks to the pull request workflow.
+5. Run every gate you installed and show the output. Run `/holocron-audit` once on the three
+   largest source files and report every finding. A gate that fails on code that already
    exists is a finding for the owner: list each failure, and ask whether to fix them now or record
    them in one todo. Do not weaken the gate to get a pass.
 
@@ -162,6 +168,8 @@ Use this when the owner rejects a piece of work after the interview.
    as the specimen and today's date.
 4. When a word list can see the fault, add the word or phrase to `house-words.json`.
 5. When the code can enforce the rule, add the gate.
+6. When the rule is a code rule, add an entry to `conventions.md` in `holocron-audit` under the
+   next free id.
 
 Rules the owner states go in the repository. Machine-local memory stays on one machine and reaches
 no other agent.

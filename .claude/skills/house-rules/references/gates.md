@@ -28,6 +28,7 @@ Two principles from the source repositories:
 | Static pages match the tokens | A sync script plus a drift check in the design gate | |
 | Two files must agree on a value | One shared constant, or a test that reads both | |
 | A rule the code enforces | A test that fails when the rule breaks | Replaces the comment that would have explained the rule. |
+| Conventions that need a reader: a name that lies, a rule written twice, logic in the wrong layer | `/holocron-audit` | An agent reads the code against `conventions.md`. Run on changed files before a pull request. A read, so never a build gate. |
 | Live-run proof | A tagged critical lane in the browser tests | Small enough to run on every change. |
 | Reply rules in chat | A prompt hook | See below. |
 | Sign-off line | A stop hook | See below. |

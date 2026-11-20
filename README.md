@@ -1,7 +1,8 @@
 # my-ai-starter-kit
 
 This starter kit is for building apps with a coding agent. The kit holds one skill, `house-rules`, which
-interviews you and writes the rule files an agent reads on every run.
+interviews you and writes the rule files an agent reads on every run, and a second,
+`holocron-audit`, which checks code against the conventions the interview wrote down.
 
 ## What the skill does
 
@@ -11,13 +12,14 @@ interviews you and writes the rule files an agent reads on every run.
    taste questions show two real specimens side by side.
 3. Writes `CLAUDE.md`, `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` from your answers.
 4. Installs the checks that enforce the rules, runs them and shows the output.
+5. Installs `holocron-audit` with a checklist built from your code answers.
 
 The default answers come from rulings recorded across four projects: a fashion show management
 platform, a personal site and résumé, a browser fishing toy and a photography site.
 
 ## Usage
 
-Copy `.claude/skills/house-rules` into a project, open the project in Claude Code and run:
+Copy `.claude/skills/house-rules` and `.claude/skills/holocron-audit` into a project, open the project in Claude Code and run:
 
 ```
 /house-rules
@@ -29,6 +31,7 @@ Copy `.claude/skills/house-rules` into a project, open the project in Claude Cod
 | `/house-rules quick` | The defaults with one veto pass, plus the facts only you hold |
 | `/house-rules code` | One domain: `code`, `copy`, `design`, `working` or `process` |
 | `/house-rules record` | Write down one ruling after you reject a piece of work |
+| `/holocron-audit` | Audit recent changes against the checklist; also takes a path or `--full` |
 
 ## What is in the skill
 
@@ -43,6 +46,12 @@ Copy `.claude/skills/house-rules` into a project, open the project in Claude Cod
   references/gates.md       # which check enforces which rule
   templates/                # skeletons for the four rule files
   scripts/copy-check.mjs    # prose checker
+```
+
+```
+.claude/skills/holocron-audit/
+  SKILL.md                  # how the audit runs and reports
+  conventions.md            # the checklist, rewritten per project by house-rules
 ```
 
 ## The prose checker
