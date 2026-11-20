@@ -57,7 +57,7 @@ This file covers git, commits, project management tooling, reviews and deploys. 
 
 - **Question:** "Do you want project management tooling (GSD) on this project?"
 - **Yes, use GSD** (recommended for a product with a roadmap): GSD owns milestones, phases, plans
-  and verification. Write one line in `CLAUDE.md` saying so, plus the three limits below. Do not
+  and verification. Write one line in `CLAUDE.md` saying so, plus the four limits below. Do not
   describe how GSD works in the rule file: GSD documents GSD.
 - **No tooling** (recommended for a site, a toy or a library): open work lives in dated todo files
   and nothing else.
