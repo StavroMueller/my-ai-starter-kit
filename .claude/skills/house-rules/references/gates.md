@@ -16,7 +16,7 @@ Two principles from the source repositories:
 | --- | --- | --- |
 | Word and phrase tells, em dashes | `tools/copy-check/check.mjs` | Shipped in `scripts/`. Exit code 1 on any failure. |
 | Project banned words | `tools/copy-check/house-words.json` | Read by the checker. See below. |
-| Stubs, uniform sentence length | The checker's `review` lines | Judgment calls. They never fail the run. |
+| Stubs, uniform sentence length, paragraphs over three sentences, words of 13 letters or more | The checker's `review` lines | Judgment calls. They never fail the run. |
 | Flourishes, product as a person, claims | None | Read the text against `copy.md`. List as ungated. |
 | No comments | A test that parses every source file | Use the language's own parser. See below. |
 | No single-letter or abbreviated names | A lint rule | ESLint `id-length`; a custom Credo check in Elixir. |
@@ -50,14 +50,16 @@ node tools/copy-check/check.mjs README.md
 }
 ```
 
-`allow` removes a word from the shipped lists. The checker ignores text inside double quotes and
+`allow` removes a word from the shipped lists and from the long-word review line. The checker ignores text inside double quotes and
 backticks, so a rule file can quote a banned phrase as a specimen.
 
 ## The comment gate
 
 Write a test that walks every source file with the language's parser and fails on any comment
 that is not a tool directive. A regular expression will not do: `//` appears inside strings and
-addresses. In TypeScript, use the compiler's `getLeadingCommentRanges` and
+addresses.
+
+In TypeScript, use the compiler's `getLeadingCommentRanges` and
 `getTrailingCommentRanges` over each node. In Elixir, use a Credo check for `lib`, `test` and
 `config`, plus a test that scans migrations and seeds. Keep one allowlist of directives:
 `eslint-disable`, `@ts-expect-error`, `prettier-ignore`, the shebang line. Skip generated

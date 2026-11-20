@@ -75,7 +75,9 @@ Read these before the first question, and say in chat what you are reading:
 Then count the tells. Each reference file opens with a "Look first" list for that file's domain. Run
 `node scripts/copy-check.mjs` from this skill's folder on the prose you found. Report the counts
 in one table before asking anything: tell, count, one example with file and line. Show every
-row. A tell that turns up in the code becomes the specimen for the matching question: "This repository has
+row.
+
+A tell that turns up in the code becomes the specimen for the matching question: "This repository has
 212 comments, and here are two of them. Which rule do you want?"
 
 An empty repository skips the counting and goes to Step 1.

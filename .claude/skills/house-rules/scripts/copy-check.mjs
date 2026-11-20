@@ -17,15 +17,16 @@ const PHRASES = {
   'transition': ['furthermore', 'moreover', 'that being said', 'at its core', 'to put it simply', 'it is worth noting'],
 };
 
+const ALLOWED = new Set();
 const houseWordsPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'house-words.json');
 if (fs.existsSync(houseWordsPath)) {
   const house = JSON.parse(fs.readFileSync(houseWordsPath, 'utf8'));
   Object.assign(WORDS, house.words);
   Object.assign(PHRASES, house.phrases);
-  const allowed = new Set(house.allow);
+  for (const entry of house.allow ?? []) ALLOWED.add(entry);
   for (const lists of [WORDS, PHRASES])
     for (const kind of Object.keys(lists))
-      lists[kind] = lists[kind].filter((entry) => !allowed.has(entry));
+      lists[kind] = lists[kind].filter((entry) => !ALLOWED.has(entry));
 }
 
 const escapeForPattern = (word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -39,6 +40,22 @@ const strip = (text) => text
   .replace(/https?:\/\/\S+/g, ' ');
 
 const wordCount = (sentence) => sentence.split(/\s+/).length;
+const sentencesIn = (text) => text.split(/(?<=[.!?])\s+/).map((sentence) => sentence.trim()).filter(Boolean);
+
+const PARAGRAPH_BREAK = /\n\s*\n|<\/(?:p|li|dd|h[1-6])>/i;
+const LIST_TABLE_OR_HEADING = /^(\||[-*#>]|\d+\.|\{\{)/;
+const MOST_SENTENCES_IN_A_PARAGRAPH = 3;
+const LONG_WORD = /\b[a-z]{13,}\b/g;
+
+function longParagraphs(raw) {
+  return raw
+    .replace(/```[\s\S]*?```/g, ' ')
+    .split(PARAGRAPH_BREAK)
+    .map((block) => block.trim())
+    .filter((block) => !LIST_TABLE_OR_HEADING.test(block))
+    .map((block) => strip(block).replace(/\s+/g, ' ').trim())
+    .filter((paragraph) => sentencesIn(paragraph).length > MOST_SENTENCES_IN_A_PARAGRAPH);
+}
 
 function check(name, raw) {
   const text = strip(raw);
@@ -56,7 +73,7 @@ function check(name, raw) {
   if (/—/.test(text)) findings.push(['em dash', '—']);
   if (/\s--\s/.test(text)) findings.push(['double hyphen', '--']);
 
-  const sentences = text.split(/(?<=[.!?])\s+/).map((sentence) => sentence.trim()).filter(Boolean);
+  const sentences = sentencesIn(text);
   const lengths = sentences.map(wordCount).sort((shorter, longer) => shorter - longer);
 
   for (let index = 1; index < sentences.length; index++) {
@@ -64,6 +81,12 @@ function check(name, raw) {
     const currentLength = wordCount(sentences[index]);
     if (currentLength <= 8 && previousLength >= 14) review.push(['possible stub, advancing or decorating?', sentences[index]]);
   }
+
+  for (const paragraph of longParagraphs(raw))
+    review.push([`paragraph of ${sentencesIn(paragraph).length} sentences, split where the subject changes`, `${paragraph.slice(0, 70)}...`]);
+
+  const longWords = [...new Set(text.match(LONG_WORD))].filter((word) => !ALLOWED.has(word));
+  if (longWords.length) review.push(['long words, does a shorter one mean the same?', longWords.join(', ')]);
 
   console.log(`\n${name}`);
   if (!findings.length && !review.length) console.log('  clean');
