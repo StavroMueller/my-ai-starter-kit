@@ -61,7 +61,9 @@ addresses.
 
 In TypeScript, use the compiler's `getLeadingCommentRanges` and
 `getTrailingCommentRanges` over each node. In Elixir, use a Credo check for `lib`, `test` and
-`config`, plus a test that scans migrations and seeds. Keep one allowlist of directives:
+`config`, plus a test that scans migrations and seeds.
+
+Keep one allowlist of directives:
 `eslint-disable`, `@ts-expect-error`, `prettier-ignore`, the shebang line. Skip generated
 directories by name.
 

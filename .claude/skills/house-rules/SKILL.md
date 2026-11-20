@@ -72,8 +72,9 @@ Read these before the first question, and say in chat what you are reading:
 - Every string a person reads: on-screen text, page titles, meta descriptions, the README.
 - The style source: tokens, theme file, the main style sheet.
 
-Then count the tells. Each reference file opens with a "Look first" list for that file's domain. Run
-`node scripts/copy-check.mjs` from this skill's folder on the prose you found. Report the counts
+Then count the tells. Each reference file opens with a "Look first" list for that file's domain.
+
+Run `node scripts/copy-check.mjs` from this skill's folder on the prose you found. Report the counts
 in one table before asking anything: tell, count, one example with file and line. Show every
 row.
 
