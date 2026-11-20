@@ -49,7 +49,7 @@ Show these as one table and take one veto pass.
 | No metaphor where the plain word exists | One metaphor is one too many when a noun does the job. Never reuse one inside a document. | "a chain of rigid links" becomes "made of rigid links" |
 | No fragment as a label | A verbless phrase welded to the end of a line reads as signage. Fold the fact into a sentence. | "...and check-in. Sole engineer." becomes "Sole engineer on a platform that runs..." |
 | No stub for punch | No trailing sentence under about nine words that exists to land a number. Fix emphasis in layout, never in prose. | "...an automated suite. Coverage went from zero to 85 percent." becomes "...an automated suite that took coverage from zero to 85 percent" |
-| No three-beat sentence | Three short clauses or three short sentences in a row is tagline rhythm. | "Draw a creature. Give it muscles. Watch it walk." |
+| No three-beat sentence | Three short clauses or three short sentences in a row is tagline rhythm. | "Draw a creature out of dots and springs. Give it muscles. Watch it walk." |
 | Vary sentence length | Roughly 6 to 28 words with a median near 14. Uniform length is a tell. | Five bullets of 17 words each |
 | Say each fact once | A fact gets one place. The title, the heading, the intro and the metadata do not repeat one sentence. | "Founded the company" under the title "Founder" |
 | No vague grandeur | Name the thing or cut the adjective. | "high-impact features", "business-critical code" |
