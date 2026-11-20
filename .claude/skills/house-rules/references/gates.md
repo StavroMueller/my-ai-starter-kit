@@ -1,14 +1,14 @@
 # Gates
 
 Each rule the interview writes gets one of the gates below, or
-is listed in the closing report as ungated. Install each gate in the project's own stack, run it,
+is listed in the closing report as ungated. Install each gate in the project's own stack, run each one,
 and show the output.
 
 Two principles from the source repositories:
 
 - **A passing gate is the floor.** The prose checker passes copy that still gets rejected. Tests
   pass on code that fails against the live server. Say which faults a gate cannot see.
-- **A gate too expensive to run gets skipped.** Scope every gate so that it can run on each change.
+- **A gate too expensive to run gets skipped.** Scope every gate to run on each change.
 
 ## Which gate for which rule
 
@@ -27,7 +27,7 @@ Two principles from the source repositories:
 | Numbers stated in `DESIGN.md` | A unit test that reads the document | Recompute each stated ratio from the tokens. |
 | Static pages match the tokens | A sync script plus a drift check in the design gate | |
 | Two files must agree on a value | One shared constant, or a test that reads both | |
-| A rule the code enforces | A test that fails when the rule breaks | Replaces the comment that would have explained it. |
+| A rule the code enforces | A test that fails when the rule breaks | Replaces the comment that would have explained the rule. |
 | Live-run proof | A tagged critical lane in the browser tests | Small enough to run on every change. |
 | Reply rules in chat | A prompt hook | See below. |
 | Sign-off line | A stop hook | See below. |
@@ -63,9 +63,9 @@ addresses. In TypeScript, use the compiler's `getLeadingCommentRanges` and
 `eslint-disable`, `@ts-expect-error`, `prettier-ignore`, the shebang line. Skip generated
 directories by name.
 
-Removing existing comments is a separate task with its own review. One removal checked 376
-comments and found nine that were false, so read each comment before deleting it and keep any
-ruling by moving it to `PRODUCT.md`.
+Removing existing comments is a separate task with a separate review. One removal checked 376
+comments and found nine that were false, so read each comment before deleting, and move any
+ruling to `PRODUCT.md`.
 
 ## The design gate
 
@@ -77,7 +77,7 @@ matching lines, or `GATE PASS` when nothing matched. One search per rule:
 - letter spacing and uppercase set outside their tokens
 - radius and shadow values outside the allowed set
 - font sizes in pixels, and sizes under the floor
-- the accent token used outside its named roles
+- the accent token used outside the named roles
 - any difference between the token file and the static pages
 
 Each rule may carry a short list of files that are exempt for a stated reason, such as print
@@ -89,7 +89,7 @@ A rule file loads once at the start of a session and fades as the conversation g
 in `.claude/settings.json` keep the reply rules in force:
 
 - **`UserPromptSubmit`:** a script that prints a short list of the reply rules as additional
-  context on every turn. Keep the list to about a dozen lines, because it prints every turn. Pick
+  context on every turn. Keep the list to about a dozen lines, because the list prints every turn. Pick
   the rules that get dropped mid-session.
 - **`Stop`:** a script that reads the transcript, finds the last assistant message, and exits with
   code 2 when a final text reply lacks the sign-off line. Check `stop_hook_active` first so the

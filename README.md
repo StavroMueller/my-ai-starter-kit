@@ -15,7 +15,7 @@ interviews you and writes the rule files an agent reads on every run.
 The default answers come from rulings recorded across four projects: a fashion show management
 platform, a personal site and résumé, a browser fishing toy and a photography site.
 
-## Use it
+## Usage
 
 Copy `.claude/skills/house-rules` into a project, open the project in Claude Code and run:
 

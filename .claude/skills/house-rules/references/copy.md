@@ -29,7 +29,7 @@ each rule below.
 | Themed loading text | "Steaming the looks..." under a spinner |
 | Costume names | "The Daily Edition" for a list of today's items |
 | Pitch in an empty state | "Your profile is your calling card." |
-| A line repeating its neighbor | "Add the first person you represent." under "Add your first person" |
+| A line that repeats a neighbor | "Add the first person you represent." under "Add your first person" |
 | Product as a person | "The app puts five rods on a dock and waits for a bite" |
 | Totalizing claim | "wrote every layer", "from schema to deploy" |
 | Size statistic | "18,000 words of conventions", "815 test files" |
@@ -51,7 +51,7 @@ Show these as one table and take one veto pass.
 | No stub for punch | No trailing sentence under about nine words that exists to land a number. Fix emphasis in layout, never in prose. | "...an automated suite. Coverage went from zero to 85 percent." becomes "...an automated suite that took coverage from zero to 85 percent" |
 | No three-beat sentence | Three short clauses or three short sentences in a row is tagline rhythm. | "Draw a creature. Give it muscles. Watch it walk." |
 | Vary sentence length | Roughly 6 to 28 words with a median near 14. Uniform length is a tell. | Five bullets of 17 words each |
-| Say it once | A fact gets one place. The title, the heading, the intro and the metadata do not repeat one sentence. | "Founded the company" under the title "Founder" |
+| Say each fact once | A fact gets one place. The title, the heading, the intro and the metadata do not repeat one sentence. | "Founded the company" under the title "Founder" |
 | No vague grandeur | Name the thing or cut the adjective. | "high-impact features", "business-critical code" |
 | No totalizing claim | A sweep word standing in for a list is a tell. State the scope and list the parts. | "I write every part, from schema to apps" becomes "back end, web, iOS, admin tool" |
 | No size statistics | A count of commits, words or files says nothing about the work. Results stay. | "about half of 11,000 commits" is out; "three shows" stays |
@@ -64,8 +64,8 @@ Show these as one table and take one veto pass.
 | Write the noun | No "it" or "its" standing in for a thing. | "Three shows have run on it" becomes "a platform that has run three shows" |
 | Do not lean on "the" | Drop the article where speech would. Target under about one in eighty words. | "Set the pricing, wrote the financial plan, and designed the brand" |
 | No label for a state that will change | The label goes stale. | A "Status: still being built" row on every project |
-| Read it aloud | When a person would not say a line that way, rewrite it. The spoken version is almost always the more precise one. | "What sets off the charge" becomes "When you pay" |
-| Sweep the class | When one line is flagged, name the class of fault and fix every member in the artifact. | Patching the flagged line and leaving five like it |
+| Read each line aloud | When a person would not say a line that way, rewrite the line. The spoken version is almost always the more precise one. | "What sets off the charge" becomes "When you pay" |
+| Sweep the class | When one line is flagged, name the class of fault and fix every member in the artifact. | Patching the flagged line and leaving five more of the same class |
 | The checker is the floor | Run the checker before calling copy clean, then read the text against each rule here. | Eyeballing, which missed every fault above at least once |
 
 ## Standing defaults: on-screen text
@@ -74,11 +74,11 @@ These apply to anything with an interface. Show one table and take one veto pass
 
 | Rule | Rule text | Rejected, and what to write |
 | --- | --- | --- |
-| No decorative text | Every line on screen tells the person something they need or asks them to do something. | Every row from "Tagline under the logo" to "A line repeating its neighbor" in the table above |
+| No decorative text | Every line on screen tells the person something they need or asks them to do something. | Every row from "Tagline under the logo" to "A line that repeats a neighbor" in the table above |
 | Name the contents | A section label says what the box holds, in the words the person would say. | "The roster" becomes "Your talent"; "The lead" becomes "Up next" |
 | Show the role | No brand-voice names for plain things. | "Behind the Lens" becomes "Media" |
 | A spinner shows text only when the text is real | | "Places, everyone..." is out; "Taking you to sign up." stays |
-| An empty state says what is missing and what to do | When the fix is a setting, name the setting by the word printed on it. | "list themselves in the directory" becomes "turn on Discoverable in their settings" |
+| An empty state says what is missing and what to do | When the fix is a setting, name the setting by the word printed on the setting. | "list themselves in the directory" becomes "turn on Discoverable in their settings" |
 | No technical notation | No routes, paths, field names, ids or code names on screen. | "the Credits tab on the show page", never the route |
 | No borrowed verbs | | "unlocks", "empowers", "triggers", "surfaces", "drives" |
 | No internal jargon | A term the team coined is not a term the reader uses. | "producing lens" becomes "the label or brand you produce under" |
@@ -90,7 +90,7 @@ These apply to anything with an interface. Show one table and take one veto pass
 - **Question:** "What kind of writing is this project's main copy?"
 - **Product copy** (recommended for an app): labels, messages, instructions. Every default holds.
 - **Brand and marketing:** every default holds, with P5 deciding two exceptions.
-- **A voice with its own rules:** an artist's site, a joke, a poem. Some defaults are broken on
+- **A voice with separate rules:** an artist's site, a joke, a poem. Some defaults are broken on
   purpose here. Ask which, in plain chat, and record each break as a rule with a specimen. One
   site in the source repositories is written all in lowercase with line breaks where grammar
   does not expect them; another is a deadpan joke whose first rule is "Don't explain the joke".
@@ -124,8 +124,8 @@ These apply to anything with an interface. Show one table and take one veto pass
 - Skip for product copy alone.
 - **Question:** "May brand copy use a contrast line such as 'Not a directory. Not a database.' or
   a short closing sentence?"
-- **Only after weighing it against the plain version** (recommended): keep one when it reads
-  better aloud. The checker still fails the line, so each kept line is a deliberate choice.
+- **Only after weighing each one against the plain version** (recommended): keep a line that
+  reads better aloud. The checker still fails the line, so each kept line is a deliberate choice.
 - **Never.**
 
 ### P6. The tagline

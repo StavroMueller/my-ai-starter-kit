@@ -2,7 +2,7 @@
 
 ## Register
 
-{{product, brand, or a voice with its own rules}}
+{{product, brand, or a voice with separate rules}}
 
 ## Users
 
@@ -50,7 +50,7 @@ This section governs every word on screen. The writing rules for everything else
 ### Bans in product copy
 
 {{each surviving on-screen default from copy.md, plus the owner's banned words, each with a
-rejected specimen and what replaced it}}
+rejected specimen and the replacement}}
 
 ### No decorative text
 
@@ -58,7 +58,7 @@ Every line on screen tells the person something they need or asks them to do som
 
 {{the decorative-text list, with rejected specimens from this product where the repository had them}}
 
-When one instance is flagged, find the class of fault and sweep the whole surface for it.
+When one instance is flagged, find the class of fault and sweep the whole surface for that class.
 
 ## Accessibility
 

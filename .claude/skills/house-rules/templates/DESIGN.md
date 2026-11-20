@@ -4,7 +4,7 @@
 
 **North star: "{{the one image from design fact 1}}"**
 
-{{one paragraph: what the interface is built like, who uses it, and the governing instinct}}
+{{one paragraph: what the interface is built like, who uses the interface, and the governing instinct}}
 
 {{one paragraph: what this system rejects, from the anti-references}}
 
@@ -19,7 +19,7 @@ Every value lives in `{{path to the token file}}`.
 ### Named rules
 
 {{D2 and D5 answers as named rules, such as "The No-Cream Rule" and "The Rationed Accent Rule",
-each one sentence with its numbers}}
+each one sentence with numbers}}
 
 ## 3. Typography
 
@@ -27,7 +27,7 @@ each one sentence with its numbers}}
 | --- | --- | --- | --- |
 {{one row per face, from D4}}
 
-Components name a face through its token and never by its family name. The smallest size allowed
+Components name a face through a token and never by family name. The smallest size allowed
 is {{floor}}.
 
 ## 4. Corners and depth
@@ -56,4 +56,4 @@ is {{floor}}.
 
 ### {{the decision as one sentence}}
 
-{{what was decided against which recommendation, the measurement behind it, who ruled, the date}}
+{{what was decided against which recommendation, the supporting measurement, who ruled, the date}}

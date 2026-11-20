@@ -38,24 +38,24 @@ These nine rules govern every round.
    lint config that bans comments answers the comment question; write the rule and move on.
 2. **Ask choices with the question tool.** Use the multiple-choice question tool (`AskUserQuestion`
    in Claude Code), recommended option first, at most four questions a round. Each option says what
-   it does to the code, the screen or the reply. An option made of a name alone is not an option.
+   changes in the code, on the screen or in the reply. An option made of a name alone is not an option.
    With no question tool, ask one numbered question at a time in chat.
 3. **Ask taste with specimens.** Put two
    to four real pieces side by side in the option previews and ask which one ships. Take the
-   specimens from the repository when it has them, and from the reference files when it does not.
+   specimens from the repository when the repository has them, and from the reference files otherwise.
    Render code specimens in the project's main language.
 4. **Ask facts in plain chat, one at a time.** A product name, three voice words, a line the owner
    wrote and likes, a product the work must never resemble: these have no options. Ask one, wait,
    ask the next.
 5. **Write after every round.** Put the answers in the file that owns them before the next round
-   starts. A section that exists in a rule file is an answered round, so a second run skips it and
+   starts. A section that exists in a rule file is an answered round, so a second run skips that section and
    an interrupted interview loses nothing.
 6. **Record every rule in the house format.** The rule in one bold sentence, the reason in one
-   more, a rejected specimen with what to write in its place, then who ruled and the date. The
+   more, a rejected specimen with the replacement text, then who ruled and the date. The
    losing specimen from a taste round is the rejected specimen.
 7. **Skip a question whose answer changes no file.** Skip a domain that is out of scope. Skip the
    conditional questions when the condition is false: no database, no migration rules.
-8. **Give every rule a gate, or list it as ungated.** `references/gates.md` maps each rule to a
+8. **Give every rule a gate, or list the rule as ungated.** `references/gates.md` maps each rule to a
    script, a lint check, a test or a hook.
 9. **Push back.** When an answer contradicts an earlier answer or the code, say so with the
    evidence and ask once which one stands.
@@ -72,10 +72,10 @@ Read these before the first question, and say in chat what you are reading:
 - Every string a person reads: on-screen text, page titles, meta descriptions, the README.
 - The style source: tokens, theme file, the main style sheet.
 
-Then count the tells. Each reference file opens with a "Look first" list for its domain. Run
+Then count the tells. Each reference file opens with a "Look first" list for that file's domain. Run
 `node scripts/copy-check.mjs` from this skill's folder on the prose you found. Report the counts
-in one table before asking anything: tell, count, one example with its file and line. Show every
-row. A tell that turns up in the code becomes the specimen for its question: "This repository has
+in one table before asking anything: tell, count, one example with file and line. Show every
+row. A tell that turns up in the code becomes the specimen for the matching question: "This repository has
 212 comments, and here are two of them. Which rule do you want?"
 
 An empty repository skips the counting and goes to Step 1.
@@ -107,8 +107,8 @@ Each file has the same three parts:
 
 - **Standing defaults.** Rules that hold on nearly every project. Show the whole list once as a
   table and ask one question: "Keep all of these" (recommended) or "Let me strike some". Write the
-  survivors. Do not turn each default into its own question.
-- **Questions.** Where projects differ. Each one names its condition, its options, the specimen
+  survivors. Do not ask one question per default.
+- **Questions.** Where projects differ. Each one names a condition, the options, the specimen
   and the rule text each option writes.
 - **Facts.** What only the owner holds. Plain chat.
 
@@ -119,11 +119,11 @@ them later.
 ## Step 3: write the files
 
 Start from `templates/`. Fill each placeholder from the answers, delete every section that is out
-of scope, and keep the section order. When a rule file already exists, add to it and keep what the
+of scope, and keep the section order. When a rule file already exists, add to that file and keep what the
 owner wrote; where an old line and a new answer disagree, ask which stands.
 
 All four files are prose a person reads, so the writing rules in `references/copy.md` govern them.
-Run the checker on each file before calling it written.
+Run the checker on each file before calling the file written.
 
 ## Step 4: install the gates
 
@@ -136,7 +136,7 @@ Follow `references/gates.md`:
 3. Add the checks to the pull request workflow.
 4. Run every gate you installed and show the output. A gate that fails on code that already
    exists is a finding for the owner: list each failure, and ask whether to fix them now or record
-   them in one todo. Do not weaken the gate so that it passes.
+   them in one todo. Do not weaken the gate to get a pass.
 
 ## Step 5: close
 

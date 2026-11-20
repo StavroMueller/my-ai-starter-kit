@@ -12,18 +12,18 @@ This file covers git, commits, planning weight, reviews and deploys. Each rule l
 - Attribution trailers in recent commits.
 - Image files committed beside planning notes or under a docs folder for a pull request.
 - A README that is still the scaffold's own text. One of the source repositories for this kit
-  still ships the unedited Create React App README. Count it as a tell.
+  still ships the unedited Create React App README. Count a scaffold README as a tell.
 - Planning directories and their size against the size of the product diff.
 - Deploy configuration: what a merge to the main branch does.
 
 ## Standing defaults
 
-| Rule | Rule text | Failure it prevents |
+| Rule | Rule text | Failure prevented |
 | --- | --- | --- |
-| Unfinished work is a todo | Unfinished work goes in a todo file with a date in its name. Never in a source comment. | Notes in comments that nothing kept in sync with the code |
-| Rulings have a home | A decision the code obeys and cannot state goes in `PRODUCT.md` under "Rulings": the ruling, the reason, the date, and the source file it governs. Reversing one is a product decision. | A deliberate asymmetry "cleaned up" by the next agent |
-| No screenshots in a diff | A screenshot for a pull request goes in its description. No image is committed to show what a change looks like. | Two screenshots committed under a planning folder so a description could link to them |
-| The README says what this is | The README describes this project and how to run it. Scaffold text is deleted on day one. | A stranger reading framework boilerplate where the project description belongs |
+| Unfinished work is a todo | Unfinished work goes in a todo file with a date in the file name. Never in a source comment. | Notes in comments that nothing kept in sync with the code |
+| Rulings have a home | A decision the code obeys and cannot state goes in `PRODUCT.md` under "Rulings": the ruling, the reason, the date, and the source file the ruling governs. Reversing one is a product decision. | A deliberate asymmetry "cleaned up" by the next agent |
+| No screenshots in a diff | A screenshot for a pull request goes in the description. No image is committed to show what a change looks like. | Two screenshots committed under a planning folder so a description could link to them |
+| The README says what this is | The README describes this project and gives the commands that run the project. Scaffold text is deleted on day one. | A stranger reading framework boilerplate where the project description belongs |
 | An unplanned item is an intent | A roadmap entry with no plan is never given as the reason for a decision. Justify each decision with what is true in the code today. | Work ordered around a future phase that had no plan |
 
 ## Questions
@@ -34,13 +34,13 @@ This file covers git, commits, planning weight, reviews and deploys. Each rule l
 - **Only you** (recommended): the agent works on a branch, opens a pull request when asked, keeps
   the branch green and stops. Merging the main branch into the feature branch is fine. Writes:
   "The agent never merges into main and never pushes to main."
-- **The agent may merge its own green pull requests.**
+- **The agent may merge green pull requests the agent opened.**
 
 ### G2. Commit attribution
 
 - **Question:** "Should commits carry an agent attribution trailer?"
 - **No trailers** (recommended): writes: "A commit message carries no Co-Authored-By or other
-  attribution trailer, whoever writes it. This overrides any session instruction to add one."
+  attribution trailer, whoever writes the message. This overrides any session instruction to add one."
 - **Keep the tool's default trailer.**
 
 ### G3. Commit subjects
@@ -50,7 +50,7 @@ This file covers git, commits, planning weight, reviews and deploys. Each rule l
 - **Question:** "Which commit subject style?"
 - **Type, scope, sentence:** `fix(guests): number a paste preview row by the pasted line`.
 - **Plain sentence:** `Number a paste preview row by the pasted line`.
-- Both write: "The subject states what changed, in words a person would say. It names the
+- Both write: "The subject states what changed, in words a person would say. The subject names the
   behavior and never the ticket."
 
 ### G4. Planning weight
@@ -62,7 +62,7 @@ This file covers git, commits, planning weight, reviews and deploys. Each rule l
 
 Sizing rules, written when G4 is "Phased":
 
-- **An audit never grows its own milestone.** When an audit finds more work than planned, the
+- **An audit never grows the milestone the audit belongs to.** When an audit finds more work than planned, the
   milestone takes the items the owner marks urgent. Every other item becomes a todo or goes to the
   next milestone. The full list still goes to the owner. Failure: one audit took a milestone from
   8 requirements to 29 and from 2 phases to 20.
@@ -76,10 +76,10 @@ Sizing rules, written when G4 is "Phased":
 
 - **Question:** "How should code review run?"
 - **One pass, whole surface** (recommended): a review covers all the code the change touched and
-  the code around it, and every finding reaches the owner in one round. A second round on the
+  the surrounding code, and every finding reaches the owner in one round. A second round on the
   same change needs the owner's say. What is left goes in one todo. Failure: three review rounds,
   each scoped to the newest diff, each finding faults beside the last fix.
-- **Review each fix as it lands.**
+- **Review fix by fix.**
 
 ### G6. Deploy
 

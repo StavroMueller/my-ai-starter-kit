@@ -4,7 +4,7 @@ This file tells every coding agent how to work in this repository. `AGENTS.md` p
 
 ## What is this
 
-{{one paragraph: what the project is, who uses it, what register it is in}}
+{{one paragraph: what the project is, who uses the project, and the register}}
 
 ## Working with {{owner}}
 
@@ -21,7 +21,7 @@ This file tells every coding agent how to work in this repository. `AGENTS.md` p
 ## Layout
 
 ```
-{{directory tree, one line per top-level folder, with what it holds}}
+{{directory tree, one line per top-level folder, with the contents}}
 ```
 
 ## Commands
@@ -36,7 +36,7 @@ This file tells every coding agent how to work in this repository. `AGENTS.md` p
 
 ## Vocabulary
 
-{{each word with one exact meaning, and the meanings it must never carry}}
+{{each word with one exact meaning, and the meanings that word must never carry}}
 
 ## Code style
 
@@ -44,7 +44,7 @@ This file tells every coding agent how to work in this repository. `AGENTS.md` p
 
 ### Comments
 
-{{C1 answer, with what stays and which gate enforces it}}
+{{C1 answer, with what stays and the gate that enforces the rule}}
 
 ### Code discipline
 
