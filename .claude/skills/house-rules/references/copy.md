@@ -19,8 +19,8 @@ each rule below.
 | Tell | Looks like |
 | --- | --- |
 | Flourish ending | "made deploying a routine act instead of a gamble" |
-| Contrast for rhetoric | "It's not only a calendar, it's a command center" |
-| Three-beat rhythm | "Draw it. Tune it. Watch it walk." |
+| Contrast for rhetoric | "Ran the business, not only the code" |
+| Three-beat rhythm | "Draw a creature out of dots and springs. Give it muscles. Watch it walk." |
 | Stub for punch | A long sentence, then "Coverage went from zero to 85 percent." |
 | Fragment as a label | "...guest lists, and check-in. Sole engineer." |
 | Tagline under the logo | "Show management" under the product name |
