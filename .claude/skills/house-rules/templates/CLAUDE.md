@@ -68,7 +68,7 @@ This file tells every coding agent how to work in this repository. `AGENTS.md` p
 
 ## Planning
 
-{{G4 and G5 answers, with the sizing rules when planning is phased}}
+{{G4 and G5 answers. When GSD is in use: one line saying GSD owns planning, then the four limits.}}
 
 ## Deploy
 

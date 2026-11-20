@@ -39,7 +39,7 @@ Copy `.claude/skills/house-rules` into a project, open the project in Claude Cod
   references/code.md        # comments, naming, guarding, structure, tests, data, security
   references/copy.md        # voice, writing tells, on-screen text
   references/design.md      # ground, type, depth, accent, the generated look
-  references/process.md     # git, commits, planning weight, reviews, deploys
+  references/process.md     # git, commits, whether to use GSD, reviews, deploys
   references/gates.md       # which check enforces which rule
   templates/                # skeletons for the four rule files
   scripts/copy-check.mjs    # prose checker

@@ -1,6 +1,6 @@
 # Process
 
-This file covers git, commits, planning weight, reviews and deploys. Each rule lands in `CLAUDE.md` under "Git rules",
+This file covers git, commits, project management tooling, reviews and deploys. Each rule lands in `CLAUDE.md` under "Git rules",
 "Planning" and "Deploy".
 
 ## Look first
@@ -13,7 +13,7 @@ This file covers git, commits, planning weight, reviews and deploys. Each rule l
 - Image files committed beside planning notes or under a docs folder for a pull request.
 - A README that is still the scaffold's own text. One of the source repositories for this kit
   still ships the unedited Create React App README. Count a scaffold README as a tell.
-- Planning directories and their size against the size of the product diff.
+- A `.planning/` directory or `gsd-*` skills: GSD is already in use, so G4 is answered.
 - Deploy configuration: what a merge to the main branch does.
 
 ## Standing defaults
@@ -53,24 +53,33 @@ This file covers git, commits, planning weight, reviews and deploys. Each rule l
 - Both write: "The subject states what changed, in words a person would say. The subject names the
   behavior and never the ticket."
 
-### G4. Planning weight
+### G4. Project management tooling
 
-- **Question:** "How much planning should a change carry?"
-- **Light** (recommended for a site or a toy): one todo file per open item, no phase documents.
-- **Phased:** milestones cut into phases with written plans. This option turns on the sizing rules
-  below.
+- **Question:** "Do you want project management tooling (GSD) on this project?"
+- **Yes, use GSD** (recommended for a product with a roadmap): GSD owns milestones, phases, plans
+  and verification. Write one line in `CLAUDE.md` saying so, plus the three limits below. Do not
+  describe how GSD works in the rule file: GSD documents GSD.
+- **No tooling** (recommended for a site, a toy or a library): open work lives in dated todo files
+  and nothing else.
+- Recommend by the scope answer from Step 1, and show the cost beside the options. One GSD
+  milestone in the source repositories ran 12 phases, 124 plans and about 1,000 commits for
+  product code that changed by roughly zero net lines.
+- This skill decides whether the tooling is used. Setting GSD up and running a phase are GSD's
+  job.
 
-Sizing rules, written when G4 is "Phased":
+Limits on the tooling, written when G4 is "Yes":
 
-- **An audit never grows the milestone the audit belongs to.** When an audit finds more work than planned, the
-  milestone takes the items the owner marks urgent. Every other item becomes a todo or goes to the
-  next milestone. The full list still goes to the owner. Failure: one audit took a milestone from
-  8 requirements to 29 and from 2 phases to 20.
+- **An audit never grows the milestone the audit belongs to.** The milestone takes the items the
+  owner marks urgent. Every other item becomes a todo or goes to the next milestone, and the full
+  list still goes to the owner. Failure: one audit took a milestone from 8 requirements to 29 and
+  from 2 phases to 20.
 - **Changes of the same kind share one phase.** Group merges, renames and deletes by the table
   they write. Failure: one phase merged a single mutation with 3 code commits and 18 documentation
   commits.
 - **No design spec for a change no screen shows.** Failure: a design spec and a design review
   written for a GraphQL change.
+- **Write to the tool's ledgers through the tool.** Failure: a hand edit wrote a status word the
+  tool did not accept, and every later append failed.
 
 ### G5. Review rounds
 
