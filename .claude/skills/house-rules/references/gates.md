@@ -1,6 +1,6 @@
 # Gates
 
-A rule that nothing checks decays. Each rule the interview writes gets one of the gates below, or
+Each rule the interview writes gets one of the gates below, or
 is listed in the closing report as ungated. Install each gate in the project's own stack, run it,
 and show the output.
 
@@ -101,5 +101,4 @@ Commit both scripts beside `settings.json`, so the rules reach every machine.
 ## The pull request workflow
 
 Add one job per stack that runs the formatter check, the type check, the unit tests, the linter
-and the design gate, and one step for the prose checker over the files that hold copy. A gate that
-runs only on a laptop is a gate that gets skipped.
+and the design gate, and one step for the prose checker over the files that hold copy.

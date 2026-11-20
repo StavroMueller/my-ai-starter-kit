@@ -18,8 +18,8 @@ run. The deliverable is four files and the checks that enforce them:
 | `DESIGN.md` | Tokens, type, named design rules, do and do not |
 | `tools/copy-check/` | The prose checker, with the project's own banned words |
 
-An owner who has never been asked ends up rejecting the same fault many times. Each question here
-exists because one answer to it, left unrecorded, produced generated-looking work in a real project.
+The questions come from rulings recorded in four projects, most of them written after the owner
+rejected a piece of work.
 
 ## Invocation
 
@@ -32,7 +32,7 @@ exists because one answer to it, left unrecorded, produced generated-looking wor
 
 ## How to ask
 
-These nine rules govern every round. They matter more than any single question.
+These nine rules govern every round.
 
 1. **Read before you ask.** Never ask what the repository answers. Step 0 lists what to read. A
    lint config that bans comments answers the comment question; write the rule and move on.
@@ -40,7 +40,7 @@ These nine rules govern every round. They matter more than any single question.
    in Claude Code), recommended option first, at most four questions a round. Each option says what
    it does to the code, the screen or the reply. An option made of a name alone is not an option.
    With no question tool, ask one numbered question at a time in chat.
-3. **Ask taste with specimens.** People cannot state taste, and they recognize it on sight. Put two
+3. **Ask taste with specimens.** Put two
    to four real pieces side by side in the option previews and ask which one ships. Take the
    specimens from the repository when it has them, and from the reference files when it does not.
    Render code specimens in the project's main language.
@@ -52,12 +52,11 @@ These nine rules govern every round. They matter more than any single question.
    an interrupted interview loses nothing.
 6. **Record every rule in the house format.** The rule in one bold sentence, the reason in one
    more, a rejected specimen with what to write in its place, then who ruled and the date. The
-   losing specimen from a taste round is the rejected specimen. A rule with no example gets read
-   five ways.
+   losing specimen from a taste round is the rejected specimen.
 7. **Skip a question whose answer changes no file.** Skip a domain that is out of scope. Skip the
    conditional questions when the condition is false: no database, no migration rules.
 8. **Give every rule a gate, or list it as ungated.** `references/gates.md` maps each rule to a
-   script, a lint check, a test or a hook. A rule nothing checks decays within weeks.
+   script, a lint check, a test or a hook.
 9. **Push back.** When an answer contradicts an earlier answer or the code, say so with the
    evidence and ask once which one stands.
 
@@ -83,7 +82,7 @@ An empty repository skips the counting and goes to Step 1.
 
 ## Step 1: scope round
 
-One round, three questions.
+Ask three questions in one round.
 
 1. **What is being built?** A product people sign in to; a marketing or personal site; a toy or a
    game; a library, a command-line tool or an API. This picks the register and switches the
@@ -151,13 +150,11 @@ Report, in this order:
 
 ## Record mode
 
-Use this when the owner rejects a piece of work after the interview. The rule files grow from
-rejections more than from interviews.
+Use this when the owner rejects a piece of work after the interview.
 
 1. Name the class of fault, wider than the one line that was flagged. "This sentence ends on a
    flourish" is a class. "Change this word" is one instance.
-2. Sweep the whole artifact for every member of the class and fix them all in the same pass. One
-   flagged line means the same habit sits in five more places.
+2. Sweep the whole artifact for every member of the class and fix them all in the same pass.
 3. Write the rule into the file that owns the topic, in the house format, with the rejected line
    as the specimen and today's date.
 4. When a word list can see the fault, add the word or phrase to `house-words.json`.

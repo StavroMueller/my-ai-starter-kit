@@ -1,6 +1,7 @@
 # Working together
 
-How the agent talks to the owner and how much proof the owner expects. Everything here lands in
+This file covers how the agent talks to the owner and how much proof the owner expects. Each
+rule lands in
 `CLAUDE.md` under "Working with {owner}".
 
 These rules govern the reply the owner reads. They never limit the investigation behind the reply:
@@ -23,7 +24,7 @@ that produces a three-line answer is the correct outcome.
 | One recommendation | Recommend one default with a one-line reason. The owner can veto. Do not list equal options. | Choice paralysis on a decision the agent had the context to make |
 | Choices are clickable | A choice goes to the owner through the question tool, recommended option first. Never ask for a typed reply such as "1 merge, 2 keep". | A round of rulings typed back as a string of numbers |
 | An option says what it does | Every option states what changes on screen and on the server. A verdict word that is not self-evident gets one sentence first. | Options phrased in component names that the owner could not tell apart |
-| One ask at a time | In multi-step work, give one step and wait for "done". | A ten-step checklist the owner abandons at step three |
+| One ask at a time | In multi-step work, give one step and wait for "done". | A ten-step checklist dumped in one reply |
 | Push back | When a plan has a gap, say so with the reasoning before doing any of it. | A flawed plan executed because it was asked for |
 | Name the operation | Explain a change by what happens to the code, with one scenario of who does what. No figure of speech stands in for the operation. | Merging two mutations described as a "fold", which told the owner nothing |
 | Verify vendor contracts | Before scripting any step that touches an outside vendor, read the client module in the code or the vendor's documentation. | A generic webhook recipe applied to a provider that issues its own secret |

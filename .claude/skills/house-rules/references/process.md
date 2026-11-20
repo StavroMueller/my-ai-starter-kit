@@ -1,6 +1,6 @@
 # Process
 
-Git, commits, planning weight, reviews and deploys. These land in `CLAUDE.md` under "Git rules",
+This file covers git, commits, planning weight, reviews and deploys. Each rule lands in `CLAUDE.md` under "Git rules",
 "Planning" and "Deploy".
 
 ## Look first

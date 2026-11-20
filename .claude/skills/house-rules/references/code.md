@@ -1,12 +1,11 @@
 # Code
 
-What generated code looks like, and the rules that stop it. These land in `CLAUDE.md` under "Code
-style", "Code discipline", "Testing rules", "Migration rules" and "Security rules".
+This file covers the code rules. Each rule lands in `CLAUDE.md` under "Code style", "Code
+discipline", "Testing rules", "Migration rules" or "Security rules".
 
-Generated code has a recognizable shape: every line is explained, every value is guarded, every
-future need gets a hook, and old paths are kept alive in case someone still uses them. Each habit
-looks careful and each one makes the code harder to change. Names matter most of all, because an
-agent infers behavior from names: a misleading name causes the next wrong change.
+Four habits mark generated code: a comment on every line, a guard on every value, a hook for every
+future need, and old paths kept alive in case someone still calls them. All four make code harder
+to change. An agent infers behavior from names, so a misleading name causes the next wrong change.
 
 ## Look first
 
@@ -32,7 +31,7 @@ Count each of these and keep one example with its file and line:
 | Lint suppressions | Every disable directive and what it hides |
 
 A comment audit in one of the source repositories found four comments that asserted things the
-code disproved, then nine more among the next 376 checked. That count is the argument for C1.
+code disproved, then nine more among the next 376 checked. Cite that count when asking C1.
 
 ## Standing defaults
 
@@ -41,11 +40,11 @@ code disproved, then nine more among the next 376 checked. That count is the arg
 | No abbreviations | Spell names out: `showOrganizations`, never `showOrgs`. | Two spellings of one concept that search cannot join |
 | No single-character names | `handlers`, `index`, `participant`. Never `h`, `i`, `p`. | A lambda nobody can read without the line above it |
 | A name states what the thing does | A function named for one scope returns that scope and nothing else. When behavior changes, rename. A stale name is a bug. | `publicVenues` that also returned the caller's private venues |
-| Siblings share one naming scheme | One screen that lists three entities is backed by three functions with one verb: `directoryVenues`, `directoryOrganizations`, `directoryPeople`. | Three verbs for one family, and a fourth invented by the next agent |
+| Siblings share one naming scheme | One screen that lists three entities is backed by three functions with one verb: `directoryVenues`, `directoryOrganizations`, `directoryPeople`. | Three verbs for one family of functions |
 | One word per concept | Pick one word for each concept and use it in code and on screen. | "partners" on one page and "organizations" on the next |
 | Match what something is | Prefer a pattern that names the type over a guard that excludes the other cases. | Guards that let an unplanned value through |
-| No defensive code | No `try` around code that cannot throw. No guard on a value that exists by contract. No fallback for an impossible case. Validate at the system's edges: user input, vendor responses, the network. | Real faults swallowed by a fallback and found weeks later |
-| No speculative structure | No abstraction, option, mode or helper for a need the task does not have. Three similar lines beat a clever abstraction. A bug fix needs no surrounding refactor. | A plug-in system with one plug-in |
+| No defensive code | No `try` around code that cannot throw. No guard on a value that exists by contract. No fallback for an impossible case. Validate at the system's edges: user input, vendor responses, the network. | A fault hidden by a fallback that returned a default |
+| No speculative structure | No abstraction, option, mode or helper for a need the task does not have. Three similar lines beat a clever abstraction. A bug fix needs no surrounding refactor. | An abstraction with one caller |
 | Code is not precious | When code in the path of the task is bad, rewrite it plainly. Do not preserve it out of politeness. | New code bent around old cruft |
 | One rule, one function | A rule that decides something about an entity lives in one function, and every surface calls it. Each surface may keep its own read. | A page visible on one screen and not found on another, because two copies of the rule drifted |
 | Lint passes with zero issues | The linter reports nothing before work is called done. To lint a subset, pass files, and confirm the tool scanned them. | A linter pointed at a directory that scanned nothing and reported no issues |
@@ -118,8 +117,7 @@ return order.items.reduce((sum, item) => sum + item.price, 0);
   public entry function. Data definitions hold no logic.
 - **The framework's own layout.**
 - **Describe it:** plain chat.
-- Then ask the fact: "Which existing file is the model to copy?" Write its path in the rule. A
-  rule that points at a real file is followed more closely than a description.
+- Then ask the fact: "Which existing file is the model to copy?" Write its path in the rule.
 
 ### C5. Writes through an API
 
@@ -165,7 +163,7 @@ return order.items.reduce((sum, item) => sum + item.price, 0);
 
 ### C9. Data and migrations
 
-Conditional standing defaults. Write them all when the project has a database with production
+These defaults are conditional. Write them all when the project has a database with production
 data, after one veto pass:
 
 - **The generator creates every migration.** Hand-picked version numbers collide across branches.
@@ -183,7 +181,7 @@ data, after one veto pass:
 
 ### C10. Security
 
-Conditional standing defaults for anything with public pages or uploads:
+These defaults apply to anything with public pages or uploads:
 
 - **No guessable public addresses.** Files and assets use random ids in their paths. Never names,
   slugs or sequence numbers.
@@ -195,7 +193,7 @@ Conditional standing defaults for anything with public pages or uploads:
 
 ## Facts
 
-Plain chat, one at a time:
+Ask these in plain chat, one at a time:
 
 1. "Which file in this repository is the best-written one?" That file is the model, and its path
    goes in the rule file.

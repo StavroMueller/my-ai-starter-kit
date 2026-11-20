@@ -1,11 +1,10 @@
 # Design
 
-What a generated interface looks like, and the rules that stop it. These land in `DESIGN.md`, with
-the product's users, personality and anti-references in `PRODUCT.md`.
+This file covers the design rules. Each rule lands in `DESIGN.md`, and the product's users,
+personality and anti-references land in `PRODUCT.md`.
 
-A visually trained visitor can tell a template on sight. The generated look of the moment is a
-narrow band of defaults, and a design reads as made by a person when it has refused them for
-stated reasons and committed to something specific in their place.
+Generated interfaces share a small set of defaults, listed under "Look first". One owner's design
+notes say of the site's visitors: "they can smell a template from across the room".
 
 ## Look first
 
@@ -30,11 +29,11 @@ stated reasons and committed to something specific in their place.
 
 | Rule | Rule text | Failure it prevents |
 | --- | --- | --- |
-| Tokens live in one file | Every color, face, size, radius and shadow is a token in one file. Components name tokens and never hold a literal. | A palette that drifts one hex at a time |
-| Static pages follow the tokens | A script copies the tokens into any page outside the build, and a check fails when they differ. | A landing page two palettes behind the app |
+| Tokens live in one file | Every color, face, size, radius and shadow is a token in one file. Components name tokens and never hold a literal. | Colors that differ between components |
+| Static pages follow the tokens | A script copies the tokens into any page outside the build, and a check fails when they differ. | A landing page whose colors no longer match the app |
 | Each typeface has a fixed job | Say which face sets headings, which sets reading text and which sets labels and controls. Components reach a face through its token. | A display face used at caption size |
 | Contrast is computed | A test recomputes every contrast ratio from the tokens, and every ratio the design document states. | A token change that quietly broke a documented number |
-| Rules have names | A design rule the owner cares about gets a name and a sentence, such as "The No-Cream Rule". Named rules get cited in review, and unnamed ones get forgotten. | The same rejection made five times in five reviews |
+| Rules have names | A design rule the owner cares about gets a name and a sentence, such as "The No-Cream Rule". | A rule nobody can cite in review |
 | Decoration must carry a reading | An element that tells the person nothing goes. One that helps them scan stays. | A colored stripe removed and a tinted fill kept, because only the fill let a producer scan a long list by type |
 | Layout faults get layout fixes | Emphasis, scanning and density are fixed in the style sheet. Never by rewriting prose into shorter punchier lines. | Ad-copy rhythm written to put a number where the eye lands |
 | One authority | `DESIGN.md` and `PRODUCT.md` win over a per-feature spec, and a per-feature spec wins over any tool's generic defaults. To change a rule, change the file first, with the owner's ruling. | A feature spec that contradicted the design system and shipped |
@@ -119,7 +118,7 @@ stated reasons and committed to something specific in their place.
 
 ## Facts
 
-Plain chat, one at a time:
+Ask these in plain chat, one at a time:
 
 1. "Give me three words for how this should feel, and one image that sums it up." Real answers:
    "the front page of a fashion broadsheet", "someone pointed a webcam at a dock", "a darkroom".
@@ -128,6 +127,7 @@ Plain chat, one at a time:
    "no metric-card walls, no kanban boards", "no ticket-centric layout".
 3. "What here must stay exactly as it is, even if it looks unfinished?" One owner: "The sparse,
    almost crude visual style IS the joke. Don't over-polish it." Another: "Do not change the
-   typeface." An agent polishes by reflex, and this answer is the only thing that stops it.
+   typeface." Write the
+   answer under "Do not" in `DESIGN.md`.
 4. "Who uses this, where, on what device, in what state of mind?" Write it under "Users" in
    `PRODUCT.md`. A stressed producer backstage and a booker at a desk need different screens.

@@ -1,13 +1,13 @@
 # Copy
 
-Every word a person reads: on-screen text, marketing pages, documents, commit messages, and chat.
-The universal rules land in `CLAUDE.md` under "Writing rules". Voice and on-screen bans land in
-`PRODUCT.md` under "Voice and copy".
+This file covers every word a person reads: on-screen text, marketing pages, documents, commit
+messages and chat. Universal rules land in `CLAUDE.md` under "Writing rules". Voice and on-screen
+bans land in `PRODUCT.md` under "Voice and copy".
 
-Word lists catch the cheap tells. The expensive tell is structural: a sentence that ends on a
-small rhetorical turn where a fact belongs. Copy that passed the word checker has been rejected
-three times in one session for faults no word list can see. The checker is the floor, and the
-read against each rule below is the work.
+A word list finds banned words and phrases. A word list cannot find a sentence that ends on a
+rhetorical turn where a fact belongs. In one session, copy that passed the word checker was
+rejected three times for faults of that kind. Run the checker first, then read the text against
+each rule below.
 
 ## Look first
 
@@ -70,7 +70,7 @@ Show these as one table and take one veto pass.
 
 ## Standing defaults: on-screen text
 
-For anything with an interface. One table, one veto pass.
+These apply to anything with an interface. Show one table and take one veto pass.
 
 | Rule | Rule text | Rejected, and what to write |
 | --- | --- | --- |
@@ -151,7 +151,7 @@ For anything with an interface. One table, one veto pass.
 
 ## Facts
 
-Plain chat, one at a time. Skip any the repository already answers.
+Ask these in plain chat, one at a time, and skip any the repository already answers.
 
 1. "Who reads this, and are they a peer or a beginner?" Write to that person.
 2. "Give me three words for the voice."

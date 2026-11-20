@@ -1,6 +1,6 @@
 # my-ai-starter-kit
 
-A starter kit for building apps with a coding agent. The kit holds one skill, `house-rules`, which
+This starter kit is for building apps with a coding agent. The kit holds one skill, `house-rules`, which
 interviews you and writes the rule files an agent reads on every run.
 
 ## What the skill does
