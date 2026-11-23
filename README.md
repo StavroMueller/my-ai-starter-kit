@@ -1,1 +1,65 @@
 # my-ai-starter-kit
+
+This starter kit is for building apps with a coding agent. The kit holds one skill, `house-rules`, which
+interviews you and writes the rule files an agent reads on every run, and a second,
+`holocron-audit`, which checks code against the conventions the interview wrote down.
+
+## What the skill does
+
+1. Reads the repository and counts the tells of generated work in the code, the copy and the
+   design.
+2. Asks targeted questions. Choices come as clickable options with the recommended one first, and
+   taste questions show two real specimens side by side.
+3. Writes `CLAUDE.md`, `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` from your answers.
+4. Installs the checks that enforce the rules, runs them and shows the output.
+5. Installs `holocron-audit` with a checklist built from your code answers.
+
+The default answers come from rulings recorded across four projects: a fashion show management
+platform, a personal site and résumé, a browser fishing toy and a photography site.
+
+## Usage
+
+Copy `.claude/skills/house-rules` and `.claude/skills/holocron-audit` into a project, open the project in Claude Code and run:
+
+```
+/house-rules
+```
+
+| Command | What runs |
+| --- | --- |
+| `/house-rules` | The whole interview, or the rest of one that stopped partway |
+| `/house-rules quick` | The defaults with one veto pass, plus the facts only you hold |
+| `/house-rules code` | One domain: `code`, `copy`, `design`, `working` or `process` |
+| `/house-rules record` | Write down one ruling after you reject a piece of work |
+| `/holocron-audit` | Audit recent changes against the checklist; also takes a path or `--full` |
+
+## What is in the skill
+
+```
+.claude/skills/house-rules/
+  SKILL.md                  # how the interview runs
+  references/working.md     # reply shape, tone, proof, findings
+  references/code.md        # comments, naming, guarding, structure, tests, data, security
+  references/copy.md        # voice, writing tells, on-screen text
+  references/design.md      # ground, type, depth, accent, the generated look
+  references/process.md     # git, commits, whether to use GSD, reviews, deploys
+  references/gates.md       # which check enforces which rule
+  templates/                # skeletons for the four rule files
+  scripts/copy-check.mjs    # prose checker
+```
+
+```
+.claude/skills/holocron-audit/
+  SKILL.md                  # how the audit runs and reports
+  conventions.md            # the checklist, rewritten per project by house-rules
+```
+
+## The prose checker
+
+```bash
+node .claude/skills/house-rules/scripts/copy-check.mjs README.md
+```
+
+The checker fails on word and phrase tells and prints `review` lines for judgment calls. Text
+inside double quotes, backticks and code fences is ignored, so a rule file can quote a banned
+phrase. A `house-words.json` file beside the script adds a project's own banned words.
