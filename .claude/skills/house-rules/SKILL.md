@@ -31,6 +31,29 @@ rejected a piece of work.
 - `/house-rules record`: write down one ruling after the owner rejects a piece of work. See
   "Record mode" below.
 
+Every form takes the product's path as a last argument: `/house-rules quick ../my-product`.
+
+## Where the product is
+
+The skill runs in one of two places: inside the product's repository, or inside the starter kit
+with the product in another folder. Settle which before Step 0.
+
+1. A path argument names the product.
+2. With no path, look at the working folder. A folder that holds this kit and no product code is
+   the kit: ask in plain chat, "Where is the product?" Any other folder is the product.
+3. Confirm the path exists. When the folder is not a git repository, say so and ask whether to
+   run `git init` there.
+
+From then on the product's folder is the target:
+
+- Read the repository, count the tells and run the checker in the target.
+- Write the four rule files, `tools/copy-check/` and `holocron-audit` into the target.
+- Read this skill's own references, templates and scripts from the folder that holds this file.
+- Write nothing into the starter kit. The kit holds the skills, and each product holds that
+  product's rules.
+
+Say the target's full path in chat before the first write, so a wrong folder is caught early.
+
 ## How to ask
 
 These nine rules govern every round.
@@ -63,7 +86,7 @@ These nine rules govern every round.
 
 ## Step 0: read the repository
 
-Read these before the first question, and say in chat what you are reading:
+Read these in the target before the first question, and say in chat what you are reading:
 
 - The manifest, the lockfile, the lint and formatter configs, the CI workflows.
 - Any existing `CLAUDE.md`, `AGENTS.md`, `PRODUCT.md`, `DESIGN.md`, `.impeccable.md`,
@@ -133,9 +156,9 @@ Run the checker on each file before calling the file written.
 
 Follow `references/gates.md`:
 
-1. Copy `scripts/copy-check.mjs` to `tools/copy-check/check.mjs` and write the project's banned
-   words to `tools/copy-check/house-words.json`.
-2. Copy the `holocron-audit` skill from this kit into the project's `.claude/skills/`. Rewrite
+1. Copy `scripts/copy-check.mjs` from this skill's folder to `tools/copy-check/check.mjs` in the
+   target, and write the project's banned words to `tools/copy-check/house-words.json` there.
+2. Copy the `holocron-audit` skill from this kit into the target's `.claude/skills/`. Rewrite
    `conventions.md` from the code answers: delete each section whose condition is false, delete
    each entry the owner struck, add the project's own entries, and fill "Borrowed idioms" for the
    project's language. Skip this step when the code rule set is out of scope.

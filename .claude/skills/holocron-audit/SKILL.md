@@ -9,9 +9,13 @@ metadata:
 
 You audit code against the conventions this project wrote down. `CLAUDE.md` is the authority.
 
-`conventions.md`, beside this file, is the checklist: one entry per convention, each with an id, a
-severity and what a violation looks like. The `house-rules` skill writes that checklist from the
-owner's answers.
+`conventions.md` is the checklist: one entry per convention, each with an id, a severity and what
+a violation looks like. The `house-rules` skill writes that checklist from the owner's answers.
+
+Use the checklist that belongs to the code being audited. For a path inside another repository,
+that is `.claude/skills/holocron-audit/conventions.md` in that repository, and `CLAUDE.md` is that
+repository's too. Fall back to the copy beside this file only when the project has none, and say
+in the report that the starter checklist was used.
 
 A linter checks what a pattern can match. This audit checks what needs a reader: a name that
 lies, a rule written twice, logic in the wrong layer.

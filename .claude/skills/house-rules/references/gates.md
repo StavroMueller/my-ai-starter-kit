@@ -35,9 +35,12 @@ Two principles from the source repositories:
 
 ## The prose checker
 
+Run these in the product's folder. `KIT` is the folder that holds the starter kit, which is `.`
+when the skills were copied into the product.
+
 ```bash
 mkdir -p tools/copy-check
-cp .claude/skills/house-rules/scripts/copy-check.mjs tools/copy-check/check.mjs
+cp "$KIT/.claude/skills/house-rules/scripts/copy-check.mjs" tools/copy-check/check.mjs
 node tools/copy-check/check.mjs README.md
 ```
 
