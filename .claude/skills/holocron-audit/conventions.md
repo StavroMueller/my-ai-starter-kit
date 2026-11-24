@@ -19,6 +19,16 @@ operations use different verbs for the same act.
 
 **NM-05: One word per concept.** WARN. Two words for one thing, in code or on screen.
 
+**NM-06: Name the specific thing.** WARN. A generic noun such as `Line`, `Item` or `Text` names a
+thing that has a specific name. Allowed when the thing covers several specific kinds and an owner
+qualifies the noun, such as `TeacherText`.
+
+**NM-07: Long and descriptive beats short.** WARN. A name shortened past what the thing holds, so
+a reader has to guess.
+
+**NM-08: No near-synonyms in one name.** WARN. A name pairs two words that mean nearly the same,
+or a noun name holds a word that reads as a verb, such as `PlaceScene`.
+
 ## Comments (CM)
 
 Condition: the owner chose "no comments" or "reasons only".
@@ -49,6 +59,14 @@ re-export, a field kept for another client. Condition: the owner chose "deleted 
 change".
 
 **CD-06: Unfinished work is a todo file.** INFO. A `TODO` or `FIXME` in source.
+
+**CD-07: A chain reads top to bottom.** WARN. A chain that starts from something other than the
+data, calls a function on an object looked up at runtime along the way, or branches on its own
+result without binding the result to a name first.
+
+**CD-08: One function, one name.** WARN. A wrapper, alias or re-export that calls another
+function and adds nothing. A function that looks up a configured implementation and calls the
+implementation is dispatch, and does not count.
 
 ## Structure (ST)
 
