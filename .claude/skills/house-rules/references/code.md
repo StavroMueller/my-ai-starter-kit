@@ -26,6 +26,11 @@ Count each of these and keep one example with file and line:
 | Sibling functions with mismatched verbs | `publicVenues`, `browseOrganizations`, `searchTalent` behind one screen |
 | One rule written twice | The same predicate in a query, a page and an export |
 | A name that lies | A function named for one scope that returns another |
+| Generic nouns standing alone | `Line`, `Item`, `Text`, `Data`, `Info` as a type or module name with no owner |
+| Near-synonyms in one name | `PlaceScene`, `DataInfo`, `ItemEntry`: two words that mean nearly the same, or a noun that reads as a verb |
+| Names cut short to save letters | `PlaceScene` for "the scene at a point of interest" |
+| A chain that branches on its own result | `x \|> lookup().call(y) \|> check() \|> case do`, or `.then(check).then(branch)` with no named value |
+| One function under two names | An alias, wrapper or re-export that adds nothing to the function it calls |
 | Catch-all modules | `utils`, `helpers`, `common`, `misc` |
 | Tests that cannot fail | Assertions on the mock, or on a value the test itself set |
 | Lint suppressions | Every disable directive and what each one hides |
@@ -40,9 +45,14 @@ code disproved, then nine more among the next 376 checked. Cite that count when 
 | No abbreviations | Spell names out: `showOrganizations`, never `showOrgs`. | Two spellings of one concept that search cannot join |
 | No single-character names | `handlers`, `index`, `participant`. Never `h`, `i`, `p`. | A lambda nobody can read without the line above |
 | A name states what the thing does | A function named for one scope returns that scope and nothing else. When behavior changes, rename. A stale name is a bug. | `publicVenues` that also returned the caller's private venues |
+| Name the specific thing | A generic noun such as "line", "item" or "text" fits many things, so a reader has to guess. Name what the thing is: `TeacherReaction`, never `TeacherLine`. A generic noun is fine when the thing covers several specific kinds and an owner qualifies it, as `TeacherText` checks two kinds of text the teacher says. | `TeacherLine` that a reader took for a line of an entry |
+| Long and descriptive beats short | A name that spells out what the thing holds wins over a shorter one that needs a guess. | `PlaceScene`, which hid that it held the scene at a point of interest |
+| No near-synonyms in one name | Two words that mean nearly the same do not share a name, and a noun name holds no word that reads as a verb. | `PlaceScene`, read as "place the scene" |
 | Siblings share one naming scheme | One screen that lists three entities is backed by three functions with one verb: `directoryVenues`, `directoryOrganizations`, `directoryPeople`. | Three verbs for one family of functions |
 | One word per concept | Pick one word for each concept and use that word in code and on screen. | "partners" on one page and "organizations" on the next |
 | Match what something is | Prefer a pattern that names the type over a guard that excludes the other cases. | Guards that let an unplanned value through |
+| A chain reads top to bottom | Start a chain from the data and call only named functions along the way. Bind a result to a name before branching on it. | A list piped into a call on a module looked up at runtime, then into a `case` |
+| One function, one name | Do not wrap or alias a function under a second name. Dispatch on the argument. A function that looks up a configured implementation and calls the implementation is dispatch, and stays. | Two names that drift apart, each with its own callers |
 | No defensive code | No `try` around code that cannot throw. No guard on a value that exists by contract. No fallback for an impossible case. Validate at the system's edges: user input, vendor responses, the network. | A fault hidden by a fallback that returned a default |
 | No speculative structure | No abstraction, option, mode or helper for a need the task does not have. Three similar lines beat a clever abstraction. A bug fix needs no surrounding refactor. | An abstraction with one caller |
 | Code is not precious | When code in the path of the task is bad, rewrite that code plainly. Do not preserve bad code out of politeness. | New code bent around old cruft |
