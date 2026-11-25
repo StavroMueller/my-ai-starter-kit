@@ -62,7 +62,9 @@ change".
 
 **CD-07: A chain reads top to bottom.** WARN. A chain that starts from something other than the
 data, calls a function on an object looked up at runtime along the way, or branches on its own
-result without binding the result to a name first.
+result without binding the result to a name first. In Elixir that includes
+`|> Repo.transaction() |> case do` at the end of an `Ecto.Multi` chain: the only accepted form is
+`multi = Multi.new() |> ...`, then `case Repo.transaction(multi) do`.
 
 **CD-08: One function, one name.** WARN. A wrapper, alias or re-export that calls another
 function and adds nothing. A function that looks up a configured implementation and calls the
@@ -78,7 +80,9 @@ Business logic or a direct database call in a route, a resolver or a handler.
 
 **ST-02: Writes and reads live in separate modules with one public entry each.** WARN.
 
-**ST-03: Data definitions hold no logic.** WARN.
+**ST-03: Data definitions hold no logic except their changesets.** WARN. Logic in a data
+definition other than a changeset, or, in Elixir, a command that builds a changeset
+with `Ecto.Changeset` itself. Every changeset is a `*_changeset` function on its schema.
 
 **ST-04: A module lives under the namespace of the part that owns the module.** WARN.
 

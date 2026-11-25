@@ -29,7 +29,7 @@ Count each of these and keep one example with file and line:
 | Generic nouns standing alone | `Line`, `Item`, `Text`, `Data`, `Info` as a type or module name with no owner |
 | Near-synonyms in one name | `PlaceScene`, `DataInfo`, `ItemEntry`: two words that mean nearly the same, or a noun that reads as a verb |
 | Names cut short to save letters | `PlaceScene` for "the scene at a point of interest" |
-| A chain that branches on its own result | `x \|> lookup().call(y) \|> check() \|> case do`, or `.then(check).then(branch)` with no named value |
+| A chain that branches on its own result | `x \|> lookup().call(y) \|> check() \|> case do`, `Multi.new() \|> ... \|> Repo.transaction() \|> case do`, or `.then(check).then(branch)` with no named value |
 | One function under two names | An alias, wrapper or re-export that adds nothing to the function it calls |
 | Catch-all modules | `utils`, `helpers`, `common`, `misc` |
 | Tests that cannot fail | Assertions on the mock, or on a value the test itself set |
@@ -51,7 +51,7 @@ code disproved, then nine more among the next 376 checked. Cite that count when 
 | Siblings share one naming scheme | One screen that lists three entities is backed by three functions with one verb: `directoryVenues`, `directoryOrganizations`, `directoryPeople`. | Three verbs for one family of functions |
 | One word per concept | Pick one word for each concept and use that word in code and on screen. | "partners" on one page and "organizations" on the next |
 | Match what something is | Prefer a pattern that names the type over a guard that excludes the other cases. | Guards that let an unplanned value through |
-| A chain reads top to bottom | Start a chain from the data and call only named functions along the way. Bind a result to a name before branching on it. | A list piped into a call on a module looked up at runtime, then into a `case` |
+| A chain reads top to bottom | Start a chain from the data and call only named functions along the way. Bind a result to a name before branching on it. A transaction follows the same rule, with no exception: bind the `Ecto.Multi` as `multi`, then write `case Repo.transaction(multi) do`. A pipe never ends in `case`. | A list piped into a call on a module looked up at runtime, then into a `case`; a `Multi` chain ending in `\|> Repo.transaction() \|> case do` |
 | One function, one name | Do not wrap or alias a function under a second name. Dispatch on the argument. A function that looks up a configured implementation and calls the implementation is dispatch, and stays. | Two names that drift apart, each with its own callers |
 | No defensive code | No `try` around code that cannot throw. No guard on a value that exists by contract. No fallback for an impossible case. Validate at the system's edges: user input, vendor responses, the network. | A fault hidden by a fallback that returned a default |
 | No speculative structure | No abstraction, option, mode or helper for a need the task does not have. Three similar lines beat a clever abstraction. A bug fix needs no surrounding refactor. | An abstraction with one caller |
@@ -124,7 +124,10 @@ return order.items.reduce((sum, item) => sum + item.price, 0);
 - **Question:** "Where does business logic live?"
 - **Thin entry layer** (recommended): routes, resolvers and handlers check permission and map
   arguments, then call a domain module. Writes and reads sit in separate modules, each with one
-  public entry function. Data definitions hold no logic.
+  public entry function. Data definitions hold no logic except their changesets. In Elixir, every
+  changeset is a function on its Ecto schema named for the write, such as
+  `Entry.submission_changeset/2`, and a command calls that function and never builds a changeset
+  with `Ecto.Changeset` itself.
 - **The framework's own layout.**
 - **Something else:** the owner describes the layout in plain chat.
 - Then ask the fact: "Which existing file is the model to copy?" Write that file's path in the rule.

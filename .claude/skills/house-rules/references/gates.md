@@ -21,6 +21,7 @@ Two principles from the source repositories:
 | No comments | A test that parses every source file | Use the language's own parser. See below. |
 | No single-letter or abbreviated names | A lint rule | ESLint `id-length`; a custom Credo check in Elixir. |
 | No catch-all handlers, no logic in the entry layer | Custom lint checks | One check per rule, named for the rule. |
+| A pipe never ends in `case` | A custom Credo check in Elixir | Match `{:\|>, _, [_, {:case, _, _}]}` in the AST and fail on it, `Repo.transaction()` included. |
 | Lint is clean | The linter in strict mode, in the pull request workflow | Zero issues, and never a baseline file. |
 | Tokens only, no literals in components | A search-based design gate | See below. |
 | Contrast floors | A unit test over the token file | Recompute each ratio, and assert the floor. |
