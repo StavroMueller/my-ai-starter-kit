@@ -1,7 +1,7 @@
 # Process
 
-This file covers git, commits, project management tooling, reviews and deploys. Each rule lands in `CLAUDE.md` under "Git rules",
-"Planning" and "Deploy".
+This file covers git, commits, project management tooling, reviews, deploys and the Swift agents.
+Each rule lands in `CLAUDE.md` under "Git rules", "Planning", "Deploy" and "Swift agents".
 
 ## Look first
 
@@ -15,6 +15,8 @@ This file covers git, commits, project management tooling, reviews and deploys. 
   still ships the unedited Create React App README. Count a scaffold README as a tell.
 - A `.planning/` directory or `gsd-*` skills: GSD is already in use, so G4 is answered.
 - Deploy configuration: what a merge to the main branch does.
+- A `Package.swift`, an `.xcodeproj` or a `project.yml`: the project builds with Swift, so G7 is
+  asked. `enabledPlugins` in `.claude/settings.json` naming `swift-engineering` answers G7.
 
 ## Standing defaults
 
@@ -97,3 +99,42 @@ Limits on the tooling, written when G4 is "Yes":
 - Write the answer under "Deploy". When a merge deploys by itself, add: "Never add a boot-time
   abort for a value that is not already set in production. A failed boot can fail silently while
   the old release keeps serving."
+
+### G7. Swift agents
+
+- Skip unless the project builds with Swift.
+- **Question:** "Should Swift work run through the swift-engineering plugin's agents?"
+- **Yes, the plugin** (recommended for any Swift app): the plugin ships four agents and the Swift
+  skills they load. Before writing the rule, read the plugin's README at
+  `https://github.com/johnrogers/claude-swift-engineering` and copy the agent names from it, because
+  the agent set changes between versions. Writes to `.claude/settings.json`:
+
+  ```json
+  {
+    "extraKnownMarketplaces": {
+      "claude-swift-engineering": {
+        "source": { "source": "github", "repo": "johnrogers/claude-swift-engineering" }
+      }
+    },
+    "enabledPlugins": { "swift-engineering@claude-swift-engineering": true }
+  }
+  ```
+
+  Writes to `CLAUDE.md` under "Swift agents":
+
+  - **Plan before building.** `swift-architect` writes the plan for a feature that touches more
+    than one screen or adds a model, to `docs/plans/<feature>.md`, and writes no code. The main
+    session implements the plan with the plugin's skills loaded.
+  - **Tests come from `swift-test-creator`.** Unit tests use Swift Testing (`@Test`, `#expect`,
+    `#require`). UI tests stay on XCTest, because Swift Testing has no UI automation.
+  - **Review before done.** `swift-code-reviewer` reviews every change in a fresh context before
+    the change is called done, and every finding goes to the owner.
+  - **`swift-modernizer` runs only on a migration** of completion handlers, `ObservableObject` or
+    UIKit code, and never on new code.
+  - **A missing agent is reported.** When an agent is not available in the session, do the work in
+    the main session and say in the report which agent did not run.
+  - **Plans name the agent or skill each task uses**, when G4 is "Yes".
+  - Failure prevented: a project's rule named `swift-engineer` and `swiftui-specialist`, two
+    agents the plugin had dropped by version 0.2.1, so the rule sent every session after agents
+    that did not exist.
+- **No plugin:** the main session writes Swift with no agents. Write nothing under "Swift agents".

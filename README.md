@@ -42,7 +42,7 @@ Copy `.claude/skills/house-rules` and `.claude/skills/holocron-audit` into a pro
   references/code.md        # comments, naming, guarding, structure, tests, data, security
   references/copy.md        # voice, writing tells, on-screen text
   references/design.md      # ground, type, depth, accent, the generated look
-  references/process.md     # git, commits, whether to use GSD, reviews, deploys
+  references/process.md     # git, commits, whether to use GSD, reviews, deploys, Swift agents
   references/gates.md       # which check enforces which rule
   templates/                # skeletons for the four rule files
   scripts/copy-check.mjs    # prose checker
