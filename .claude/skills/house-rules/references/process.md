@@ -120,6 +120,10 @@ Limits on the tooling, written when G4 is "Yes":
   }
   ```
 
+  Once the workspace is trusted, these settings register the marketplace, but they do not install the
+  plugin. Add the install command to "Commands" in `CLAUDE.md` and to the README, to run once per
+  clone: `claude plugin install swift-engineering@claude-swift-engineering --scope project`.
+
   Writes to `CLAUDE.md` under "Swift agents":
 
   - **Plan before building.** `swift-architect` writes the plan for a feature that touches more
