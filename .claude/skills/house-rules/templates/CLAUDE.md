@@ -74,6 +74,11 @@ This file tells every coding agent how to work in this repository. `AGENTS.md` p
 
 {{G6 answer. Delete this section when nothing deploys.}}
 
+## Swift agents
+
+{{G7 answer, with the plugin version the agent names were copied from. Delete this section when
+the project is not Swift or G7 is "No plugin".}}
+
 ## Writing rules
 
 These govern everything written: product copy, documents, commit messages and

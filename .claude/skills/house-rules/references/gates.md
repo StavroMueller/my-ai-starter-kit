@@ -33,6 +33,7 @@ Two principles from the source repositories:
 | Live-run proof | A tagged critical lane in the browser tests | Small enough to run on every change. |
 | Reply rules in chat | A prompt hook | See below. |
 | Sign-off line | A stop hook | See below. |
+| Swift agents are installed | `enabledPlugins` and `extraKnownMarketplaces` in the committed `.claude/settings.json` | The settings register the marketplace and never install the plugin; each clone runs `claude plugin install swift-engineering@claude-swift-engineering --scope project` once. Whether a session called the agents stays ungated. |
 
 ## The prose checker
 

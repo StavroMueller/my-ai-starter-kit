@@ -105,7 +105,7 @@ Load only the reference files in scope, in this order:
 | 2 | `references/code.md` | Comments, naming, defensive code, structure, tests, data, security |
 | 3 | `references/copy.md` | Voice, the writing tells, on-screen copy, vocabulary |
 | 4 | `references/design.md` | Register, ground, type, depth, accent, the generated look |
-| 5 | `references/process.md` | Git, commits, whether to use GSD, reviews, deploys |
+| 5 | `references/process.md` | Git, commits, whether to use GSD, reviews, deploys, Swift agents |
 
 Each file has the same three parts:
 
