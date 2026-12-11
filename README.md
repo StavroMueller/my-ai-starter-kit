@@ -19,11 +19,21 @@ platform, a personal site and résumé, a browser fishing toy and a photography 
 
 ## Usage
 
-Copy `.claude/skills/house-rules` and `.claude/skills/holocron-audit` into a project, open the project in Claude Code and run:
+Open this kit in Claude Code and name the product's folder:
 
 ```
-/house-rules
+/house-rules ../my-product
 ```
+
+The skill reads and writes in the product's folder and writes nothing into the kit. On a laptop,
+start Claude Code with access to both folders:
+
+```bash
+claude --add-dir ../my-product
+```
+
+The other way: copy `.claude/skills/house-rules` and `.claude/skills/holocron-audit` into the
+product, open the product in Claude Code and run `/house-rules` with no path.
 
 | Command | What runs |
 | --- | --- |
