@@ -127,7 +127,6 @@ owner.
 | `correction.mjs` | `UserPromptSubmit` | Everyone | When a message reads as a rejection, has the agent fix the work and record the ruling with record mode |
 | `stop.mjs` | `Stop` | Everyone building the iPhone app | Blocks a reply in a turn that changed the app's code after the last screenshot in `ios/screenshots/` |
 | `stop.mjs` | `Stop` | Not technical | Blocks a reply that shows code formatting, a path, a file name, a command or an error trace, unless the person asked for that detail; asks for a plain rewrite |
-| `notify.mjs` | `Notification` | Not technical, on a Mac | A Mac notification when the agent is waiting on the person |
 | `pre-tool.mjs` | `PreToolUse` | Everyone | Asks the person before an upload to Apple, the paid program sign-up, or a write into the kit outside the product |
 | `pre-tool.mjs` | `PreToolUse` | Not technical | Also asks before a force push or deleting a folder that is not build output |
 | `pre-tool.mjs` | `PreToolUse` | Technical | Refuses `gh pr create` until `.claude/holocron-audit.last` names the current commit |

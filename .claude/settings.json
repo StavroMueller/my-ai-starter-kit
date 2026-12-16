@@ -20,9 +20,6 @@
     ],
     "Stop": [
       { "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/run.sh\" stop", "timeout": 30 }] }
-    ],
-    "Notification": [
-      { "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/run.sh\" notify", "timeout": 10 }] }
     ]
   }
 }

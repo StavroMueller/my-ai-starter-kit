@@ -105,8 +105,8 @@ technical, so what they do follows your answer:
   you about an app change it has not run. It asks before an upload to Apple or the paid developer
   sign-up.
 - **If you are not technical:** replies that show code, paths or commands are sent back for a plain
-  rewrite unless you asked for that detail. Your Mac shows a notification when the agent is waiting
-  for you. The agent asks before deleting a folder or rewriting published history.
+  rewrite unless you asked for that detail. The agent asks before deleting a folder or rewriting
+  published history.
 - **If you are technical:** a pull request waits for a convention audit of the current commit, and
   every Markdown file written goes through the prose checker.
 
