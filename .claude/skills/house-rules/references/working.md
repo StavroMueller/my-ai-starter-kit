@@ -62,7 +62,9 @@ that produces a three-line answer is the correct outcome.
   thing by the name in the code, in backticks. Add what a person sees on screen when that helps."
 - **Plain words:** describe what a person sees and keep code names for artifacts agents read.
   Writes: "Describe what a person sees on screen. Code names belong in planning files and code."
-- Both answers have been right for the same owner at different times, so ask every time.
+- Skip this question when the audience answer is "not technical": write "Plain words".
+- Both answers have been right for the same technical owner at different times, so ask every
+  time the owner is technical.
   Rejected under the first: "drop the unused discoverable column from the people table", which
   left the owner unable to tell which of two columns was meant.
 

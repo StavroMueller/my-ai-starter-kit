@@ -8,11 +8,14 @@ interviews you and writes the rule files an agent reads on every run, and a seco
 
 1. Reads the repository and counts the tells of generated work in the code, the copy and the
    design.
-2. Asks targeted questions. Choices come as clickable options with the recommended one first, and
+2. Asks first whether you are technical. When you are not, the agent talks to you as to a product
+   manager: every change and choice put as what people using the product see, with no code
+   names, and the answer is written into `CLAUDE.md` so every later session talks the same way.
+3. Asks targeted questions. Choices come as clickable options with the recommended one first, and
    taste questions show two real specimens side by side.
-3. Writes `CLAUDE.md`, `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` from your answers.
-4. Installs the checks that enforce the rules, runs them and shows the output.
-5. Installs `holocron-audit` with a checklist built from your code answers.
+4. Writes `CLAUDE.md`, `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` from your answers.
+5. Installs the checks that enforce the rules, runs them and shows the output.
+6. Installs `holocron-audit` with a checklist built from your code answers.
 
 The default answers come from rulings recorded across four projects: a fashion show management
 platform, a personal site and résumé, a browser fishing toy and a photography site.

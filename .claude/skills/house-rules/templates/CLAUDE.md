@@ -10,6 +10,18 @@ This file tells every coding agent how to work in this repository. `AGENTS.md` p
 
 {{the owner's own words on what these rules plan around, when they gave any}}
 
+### Audience
+
+{{one of the two, from the Step 1 audience question:
+Technical: "{{owner}} reads code. Use the code's own names, paths and commands."
+Not technical: "{{owner}} owns the product and does not read code. Talk as to a product manager
+who cares about the work: describe every change, finding and choice by what a person using the
+product sees or can do and what it costs or risks. Keep code names, paths, commands and raw output
+out of replies; explain an unavoidable technical term in one plain sentence. Give the reasons and
+every finding. Prove work by what was observed in the product, and offer the technical detail;
+do not paste it. Ask only choices with an effect {{owner}} can see; take the recommended
+option on the rest and list it."}}
+
 ### Reply rules
 
 {{numbered list: one rule per answer from working.md W1 to W7, each a bold sentence and a reason}}
