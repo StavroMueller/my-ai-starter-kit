@@ -7,8 +7,15 @@ This starter kit is for building apps with a coding agent. The kit holds three s
 
 ## From a prototype to an iPhone app
 
-You need a Mac. You do not need to know how to code. Open this kit in Claude Code and say what you
-want, such as "I want to turn my prototype into an iPhone app". You do not need any of the commands
+You need a Mac. You do not need to know how to code, and you do not need to know git.
+
+To get the kit, open its page on GitHub, click the green Code button, then Download ZIP. Open the
+downloaded file and move the folder it makes into your Documents folder. To update the kit later,
+download it again the same way and replace the folder; your own projects live in their own
+folders and are not touched.
+
+Open this kit in Claude Code and say what you want, such as "I want to turn my prototype into an
+iPhone app". You do not need any of the commands
 below; `CLAUDE.md` tells the agent which skill fits what you asked.
 
 The agent asks first whether you are technical, then where your prototype is: drag its folder into
@@ -19,6 +26,11 @@ time and shows each screen running on a simulated iPhone on your Mac.
 
 You can stay in the simulator as long as you like. When you want, the same skill walks you through
 putting the app on your own iPhone, then sending it to testers through TestFlight.
+
+The agent keeps a history of your project for you. It makes a save point each time you approve a
+change, so you can say "go back to how it was yesterday" and get exactly that, with nothing
+deleted. It also offers to keep a free private copy on GitHub, and from then on backs up every save point
+by itself. If GitHub's tool is not set up on your Mac yet, it walks you through signing in once.
 
 ## What house-rules does
 
@@ -91,6 +103,27 @@ product, open the product in Claude Code and run `/house-rules` with no path.
   template/                 # an empty SwiftUI app with a walkthrough test
   scripts/sim.sh            # build, run in the simulator, save screenshots
 ```
+
+## Hooks
+
+The kit runs hooks from `.claude/hooks/` that keep the agent to its rules for the whole session.
+They need Node 20.12 or later; on a Mac without it, the agent walks you through installing it
+before building anything. Each one reads from the product's `CLAUDE.md` whether you are
+technical, so what they do follows your answer:
+
+- **For everyone:** each session starts by stating which product you worked on last, how far along
+  its app is and how you like to be spoken to, and does so again after a long conversation is
+  summarized. A message that rejects the work gets the rule written down. The agent cannot tell
+  you about an app change it has not run. It asks before an upload to Apple or the paid developer
+  sign-up.
+- **If you are not technical:** replies that show code, paths or commands are sent back for a plain
+  rewrite unless you asked for that detail. The agent asks before deleting a folder or rewriting
+  published history.
+- **If you are technical:** a pull request waits for a convention audit of the current commit, and
+  every Markdown file written goes through the prose checker.
+
+`house-rules` installs the same hooks in the product, so they also run when you open the product
+directly. `references/gates.md` in that skill lists each hook.
 
 ## The prose checker
 

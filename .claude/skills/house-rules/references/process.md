@@ -28,6 +28,62 @@ Each rule lands in `CLAUDE.md` under "Git rules", "Planning", "Deploy" and "Swif
 | The README says what this is | The README describes this project and gives the commands that run the project. Scaffold text is deleted on day one. | A stranger reading framework boilerplate where the project description belongs |
 | An unplanned item is an intent | A roadmap entry with no plan is never given as the reason for a decision. Justify each decision with what is true in the code today. | Work ordered around a future phase that had no plan |
 
+## Save points, for an owner who is not technical
+
+When the audience answer is "not technical", do not ask G1, G2, G3 or G5. Write these rules under
+"Git rules" instead. The owner still gets every benefit of git: a history of the work, a way back
+to any earlier version, and a copy kept online. The agent does all of it.
+
+- **The agent keeps the history.** The owner never types a git command and never needs the word
+  "git". Say "save point" for a commit, "go back" for undoing a change, and "online backup" for
+  GitHub.
+- **A save point after every change the owner approves**, and one before any change that touches
+  more than one screen. The commit message is one plain sentence about what changed on screen:
+  "Add the Settings screen with a reminder switch". Tell the owner in a few words: "Saved this
+  version."
+- **One line of work.** Commit to the main branch. No branches and no pull requests unless the
+  owner asks, because nobody is reviewing them.
+- **Going back never deletes anything.** When the owner says "undo", "go back" or "how it was
+  yesterday", list the last five save points with the question tool, each as its date and its
+  sentence. Undo the chosen changes with a new save point (`git revert`), never by rewriting
+  history, then show the app as it now runs. Never force push, never reset a pushed branch.
+- **Unsaved work is raised, never dropped.** When a session starts with changes that are not in a
+  save point, say in one sentence what they change on screen, and ask with the question tool:
+  "Save them" or "Throw them away". Throw nothing away without that answer.
+- **Offer the online backup once**, after the owner first says "Looks right" to a screen:
+  "Keep a private copy online, so the work survives if this Mac is lost or broken? It is free."
+  When they say yes, make it as "Online backup" below says. From then on, push every save point
+  as soon as it is made, and say "Saved and backed up."
+
+### Online backup
+
+The agent runs the backup with GitHub's command line tool, `gh`, and assumes it is installed and
+signed in. It never signs in on the owner's behalf.
+
+1. **Make the private copy.** Run `gh repo create <product-name> --private --source <product
+   folder> --push`. Tell the owner the copy exists and that it is private to them.
+2. **Push every save point** with `git push` as soon as it is made. When a push fails for lack of
+   internet, tell the owner the work is saved on this Mac and will back up with the next save
+   point, and push again then.
+
+When `gh` is missing or not signed in, talk the owner through it one step at a time, waiting for
+"done" after each. GitHub changes these screens; when a step does not match what the owner sees,
+read GitHub's current help page before guessing.
+
+- **`gh` is missing** (`gh --version` fails): open cli.github.com in their browser, click the
+  download for macOS, then double-click the downloaded installer and click through it. It asks for
+  the Mac's password once.
+- **Not signed in** (`gh auth status` fails): when they have no GitHub account, they make one at
+  github.com/signup first. Then:
+  1. Open the Terminal app: press Command and Space, type "Terminal", press Return. In the
+     Claude Code CLI, they can instead type `! gh auth login` in the prompt and skip to step 3.
+  2. Type `gh auth login` and press Return.
+  3. Answer the questions with the arrow keys and Return: GitHub.com, then HTTPS, then Yes to
+     authenticate Git, then "Login with a web browser".
+  4. Copy the one-time code it shows, press Return, paste the code into the GitHub page that
+     opens, and click Authorize.
+  5. Say "done". Check with `gh auth status`, then go back to the step that failed.
+
 ## Questions
 
 ### G1. Who writes to the main branch

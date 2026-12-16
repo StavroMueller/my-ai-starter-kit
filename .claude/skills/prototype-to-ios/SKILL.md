@@ -72,9 +72,11 @@ When the prototype mixes forms, use all of them, and say which one won where two
 
 Write `docs/app-plan.md` in plain words, using the owner's own names for things:
 
-- **Screens**, in the order a new user meets them. For each one: what is on it, what each tap does,
-  the prototype screenshot or sketch it comes from, and a status: "Not built" until the owner says
-  "Looks right" in Step 4, then "Built".
+- **Screens**, under a `## Screens` heading, in the order a new user meets them. Each screen gets
+  a `### <name>` heading, then what is on it, what each tap does, the prototype screenshot or
+  sketch it comes from, and a line of its own reading `Status: Not built` until the owner says
+  "Looks right" in Step 4, then `Status: Built`. The kit's session-start hook reads these lines,
+  so keep the format exact.
 - **What the app remembers** between launches: the things a person adds, changes or saves.
 - **Left out of the first version**: anything in the prototype that needs an account, a server,
   payments, notifications or another app. Each line says what it would take.
@@ -120,7 +122,8 @@ For each screen in the plan, in order:
    showing anything.
 4. Show the new screenshot beside its prototype screen, and ask with the question tool: "Looks
    right" or "Change something". A change goes back to step 1 for that screen. "Looks right"
-   marks the screen "Built" in the plan.
+   marks the screen "Built" in the plan and makes a save point, as "Git rules" in the product's
+   `CLAUDE.md` says.
 
 When a screen differs from the prototype on purpose, because the iPhone has its own way to do
 something, such as the back button, tab bar or share sheet, say so beside the screenshot in one
@@ -144,7 +147,8 @@ Ask again only when the owner raises it; do not push a stage at the end of every
 ## Rules
 
 - **Run before you show.** Every screen shown to the owner comes from `sim.sh`, never from a
-  description of what the code should do.
+  description of what the code should do. A hook blocks any reply in a turn that changed the
+  app's code after the last screenshot in `ios/screenshots/`.
 - **One screen at a time.** Never build several screens and show them together for the first time.
 - **The prototype's words.** Copy text from the prototype exactly; do not improve it unless asked.
 - **No account or server in the first version** unless the owner chose shared data in Step 2.
