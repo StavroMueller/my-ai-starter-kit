@@ -104,6 +104,7 @@ These apply to anything with an interface. Show one table and take one veto pass
 | No technical notation | No routes, paths, field names, ids or code names on screen. | "the Credits tab on the show page", never the route |
 | No borrowed verbs | | "unlocks", "empowers", "triggers", "surfaces", "drives" |
 | No internal jargon | A term the team coined is not a term the reader uses. | "producing lens" becomes "the label or brand you produce under" |
+| Say exactly what happened, in plain words | A loose phrase makes the reader guess what happened to them. Name the action as a person would say it. | "Anyone with an account is told they are off the show." becomes "Anyone with an account is told they were removed from the show." |
 
 ## Questions
 
