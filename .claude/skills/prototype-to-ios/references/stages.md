@@ -20,6 +20,19 @@ Only when `xcodebuild -version` or `xcrun simctl list devices available` fails.
 4. Run `xcodebuild -version` and `xcrun simctl list devices available` again. Both must work before
    going back to the skill.
 
+## Installing Node
+
+Only when the session starts with the note that the kit's hooks are off. Node runs the kit's
+safety checks: the ones that keep replies plain, run the app before showing it, and ask before
+anything that costs money or cannot be undone.
+
+1. **Download Node.** Open nodejs.org and click the download for the version marked LTS. It
+   downloads an installer for the Mac.
+2. **Run the installer.** Double-click the downloaded file and click through it. It asks for the
+   Mac's password once.
+3. **Start a new session.** Close this Claude Code session and open a new one in the same folder,
+   so the checks load. The new session no longer shows the note.
+
 ## Stage 2: the owner's own iPhone
 
 Needs: a free Apple account, the iPhone, and a cable from the phone to the Mac.

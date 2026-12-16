@@ -116,6 +116,11 @@ product through `.claude/product` in the kit, or uses its own folder when instal
 and reads the owner's audience from the product's `CLAUDE.md` on every run, so a changed answer
 takes effect at once. A fault inside a hook lets the session carry on.
 
+Every hook runs through `run.sh`, which finds a Node of 20.12 or later on the `PATH`, in the
+Homebrew and installer folders, or under a version manager. With none, every hook passes in
+silence, and the session start tells the agent the hooks are off and to install Node with the
+owner.
+
 | Hook | Event | Who | What it does |
 | --- | --- | --- | --- |
 | `session-start.mjs` | `SessionStart`, also after a summary | Everyone | Tells the agent which product was last worked on, who it is talking to, whether house rules exist, and how many screens of the app plan are built and which is next |
@@ -132,8 +137,9 @@ Every `Stop` block checks `stop_hook_active` first, so a hook blocks a reply onc
 
 To install the hooks in a product:
 
-1. Check `node --version` in the product's folder. The hooks need Node 20.12 or later; without it,
-   install nothing and list every hook as ungated.
+1. Check that `bash .claude/hooks/run.sh session-start` in the kit prints nothing about Node. When
+   it says the hooks are off, walk the owner through "Installing Node" in the `prototype-to-ios`
+   skill first.
 2. Copy `.claude/hooks/` from the kit to the product's `.claude/hooks/`.
 3. Merge the `hooks` block from the kit's `.claude/settings.json` into the product's
    `.claude/settings.json`, keeping any hook the product already has.

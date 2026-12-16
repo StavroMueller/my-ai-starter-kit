@@ -95,7 +95,8 @@ product, open the product in Claude Code and run `/house-rules` with no path.
 ## Hooks
 
 The kit runs hooks from `.claude/hooks/` that keep the agent to its rules for the whole session.
-They need Node 20.12 or later. Each one reads from the product's `CLAUDE.md` whether you are
+They need Node 20.12 or later; on a Mac without it, the agent walks you through installing it
+before building anything. Each one reads from the product's `CLAUDE.md` whether you are
 technical, so what they do follows your answer:
 
 - **For everyone:** each session starts by stating which product you worked on last, how far along
