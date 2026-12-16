@@ -52,21 +52,32 @@ to any earlier version, and a copy kept online. The agent does all of it.
   "Save them" or "Throw them away". Throw nothing away without that answer.
 - **Offer the online backup once**, after the owner first says "Looks right" to a screen:
   "Keep a private copy online, so the work survives if this Mac is lost or broken? It is free."
-  When they say yes, walk them through "Online backup" below. After that, remind them to back up
-  at the end of a session that made save points.
+  When they say yes, set it up as "Online backup" below says. From then on, push every save point
+  as soon as it is made, and say "Saved and backed up."
 
 ### Online backup
 
-GitHub Desktop is a free Mac app that puts the backup behind buttons. Give one step at a time and
-wait for "done". GitHub moves these screens around; when a step does not match what the owner sees,
-read GitHub's current help page before guessing.
+The agent sets up the backup and runs it with GitHub's command line tool, `gh`. The owner does
+two things: makes a GitHub account if they have none, and approves the sign-in once in their
+browser.
 
-1. **Make a GitHub account** at github.com, when the owner has none.
-2. **Install GitHub Desktop** from desktop.github.com, open it, and sign in with that account.
-3. **Add the project.** File menu, Add Local Repository, then choose the product's folder.
-4. **Publish it.** Click "Publish repository", and keep "Keep this code private" ticked.
-5. **Each later backup** is one click: "Push origin" in GitHub Desktop. Tell the owner when there
-   is something new to back up.
+1. **Get `gh`.** Run `gh --version`. When it is missing, download the Mac zip for this Mac's chip
+   (`arm64` on Apple silicon, `amd64` on Intel) from the latest release at
+   github.com/cli/cli/releases, unzip it, and copy `bin/gh` to `~/.local/bin/gh`. That needs no
+   password. Call it by that full path. GitHub Desktop does not install `gh`.
+2. **An account.** Ask whether the owner has a GitHub account. When they have none, they make one
+   at github.com/signup; that is the only typing they do.
+3. **Sign in once.** Run `gh auth login --hostname github.com --git-protocol https --web`. It
+   prints a one-time code and waits. Tell the owner: "A GitHub page will open. Enter this code,
+   then click Authorize." Open github.com/login/device for them with `open`. When the command
+   needs a terminal it does not have, ask a CLI owner to type `! gh auth login --web` in the
+   prompt.
+4. **Let git use the sign-in.** Run `gh auth setup-git`.
+5. **Make the private copy.** Run `gh repo create <product-name> --private --source <product
+   folder> --push`. Tell the owner the copy exists and that it is private to them.
+6. **Push every save point** with `git push` as soon as it is made. When a push fails, for example
+   with no internet, tell the owner the work is saved on this Mac and will back up with the next
+   save point, and push again then.
 
 ## Questions
 

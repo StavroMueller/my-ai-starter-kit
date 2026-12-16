@@ -55,7 +55,8 @@ For a person who is not technical, the agent keeps the product's history and the
 types a git command. Follow "Git rules" in the product's `CLAUDE.md`. Until `house-rules` has
 written them, follow "Save points, for an owner who is not technical" in
 `.claude/skills/house-rules/references/process.md`: a save point after every change they approve,
-going back without deleting anything, and an optional online backup through GitHub Desktop.
+going back without deleting anything, and an optional private online backup that the agent sets
+up and pushes to after every save point.
 
 ## Third: pick the skill
 
