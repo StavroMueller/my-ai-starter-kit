@@ -28,6 +28,46 @@ Each rule lands in `CLAUDE.md` under "Git rules", "Planning", "Deploy" and "Swif
 | The README says what this is | The README describes this project and gives the commands that run the project. Scaffold text is deleted on day one. | A stranger reading framework boilerplate where the project description belongs |
 | An unplanned item is an intent | A roadmap entry with no plan is never given as the reason for a decision. Justify each decision with what is true in the code today. | Work ordered around a future phase that had no plan |
 
+## Save points, for an owner who is not technical
+
+When the audience answer is "not technical", do not ask G1, G2, G3 or G5. Write these rules under
+"Git rules" instead. The owner still gets every benefit of git: a history of the work, a way back
+to any earlier version, and a copy kept online. The agent does all of it.
+
+- **The agent keeps the history.** The owner never types a git command and never needs the word
+  "git". Say "save point" for a commit, "go back" for undoing a change, and "online backup" for
+  GitHub.
+- **A save point after every change the owner approves**, and one before any change that touches
+  more than one screen. The commit message is one plain sentence about what changed on screen:
+  "Add the Settings screen with a reminder switch". Tell the owner in a few words: "Saved this
+  version."
+- **One line of work.** Commit to the main branch. No branches and no pull requests unless the
+  owner asks, because nobody is reviewing them.
+- **Going back never deletes anything.** When the owner says "undo", "go back" or "how it was
+  yesterday", list the last five save points with the question tool, each as its date and its
+  sentence. Undo the chosen changes with a new save point (`git revert`), never by rewriting
+  history, then show the app as it now runs. Never force push, never reset a pushed branch.
+- **Unsaved work is raised, never dropped.** When a session starts with changes that are not in a
+  save point, say in one sentence what they change on screen, and ask with the question tool:
+  "Save them" or "Throw them away". Throw nothing away without that answer.
+- **Offer the online backup once**, after the owner first says "Looks right" to a screen:
+  "Keep a private copy online, so the work survives if this Mac is lost or broken? It is free."
+  When they say yes, walk them through "Online backup" below. After that, remind them to back up
+  at the end of a session that made save points.
+
+### Online backup
+
+GitHub Desktop is a free Mac app that puts the backup behind buttons. Give one step at a time and
+wait for "done". GitHub moves these screens around; when a step does not match what the owner sees,
+read GitHub's current help page before guessing.
+
+1. **Make a GitHub account** at github.com, when the owner has none.
+2. **Install GitHub Desktop** from desktop.github.com, open it, and sign in with that account.
+3. **Add the project.** File menu, Add Local Repository, then choose the product's folder.
+4. **Publish it.** Click "Publish repository", and keep "Keep this code private" ticked.
+5. **Each later backup** is one click: "Push origin" in GitHub Desktop. Tell the owner when there
+   is something new to back up.
+
 ## Questions
 
 ### G1. Who writes to the main branch

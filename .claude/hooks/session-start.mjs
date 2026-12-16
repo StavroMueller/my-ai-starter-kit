@@ -1,6 +1,12 @@
+import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { audience, hook, isKitSession, productDir, readText, recordedProduct } from "./product.mjs";
+
+function unsavedChanges(product) {
+  if (!existsSync(join(product, ".git"))) return false;
+  return execFileSync("git", ["-C", product, "status", "--porcelain"], { encoding: "utf8" }).trim() !== "";
+}
 
 function planStatus(product) {
   const plan = readText(join(product, "docs", "app-plan.md"));
@@ -30,6 +36,9 @@ hook((input) => {
   const rules = readText(join(product, "CLAUDE.md"));
   if (owner && !/^## (?!Working with)/m.test(rules)) {
     lines.push("House rules have not been written for this product yet: run house-rules quick before building.");
+  }
+  if (owner === "not technical" && unsavedChanges(product)) {
+    lines.push("The product has changes that are not in a save point. Raise them with the owner as \"Git rules\" in its CLAUDE.md says: say what they change on screen, then ask whether to save them or throw them away.");
   }
   const status = planStatus(product);
   if (status) lines.push(status);

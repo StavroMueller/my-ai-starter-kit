@@ -7,8 +7,15 @@ This starter kit is for building apps with a coding agent. The kit holds three s
 
 ## From a prototype to an iPhone app
 
-You need a Mac. You do not need to know how to code. Open this kit in Claude Code and say what you
-want, such as "I want to turn my prototype into an iPhone app". You do not need any of the commands
+You need a Mac. You do not need to know how to code, and you do not need to know git.
+
+To get the kit, open its page on GitHub, click the green Code button, then Download ZIP. Open the
+downloaded file and move the folder it makes into your Documents folder. To update the kit later,
+download it again the same way and replace the folder; your own projects live in their own
+folders and are not touched.
+
+Open this kit in Claude Code and say what you want, such as "I want to turn my prototype into an
+iPhone app". You do not need any of the commands
 below; `CLAUDE.md` tells the agent which skill fits what you asked.
 
 The agent asks first whether you are technical, then where your prototype is: drag its folder into
@@ -19,6 +26,11 @@ time and shows each screen running on a simulated iPhone on your Mac.
 
 You can stay in the simulator as long as you like. When you want, the same skill walks you through
 putting the app on your own iPhone, then sending it to testers through TestFlight.
+
+The agent keeps a history of your project for you. It makes a save point each time you approve a
+change, so you can say "go back to how it was yesterday" and get exactly that, with nothing
+deleted. It also offers to keep a free private copy online through GitHub Desktop, an app where
+backing up is one button.
 
 ## What house-rules does
 

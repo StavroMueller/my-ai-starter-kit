@@ -154,6 +154,8 @@ read code:
   it can be put as a product trade-off, such as C7 on proof as "what must I try in the product
   before I call a change done".
 - Answer W3 in `references/working.md` with "Plain words" without asking it.
+- In the process round, write "Save points, for an owner who is not technical" from
+  `references/process.md` in place of G1, G2, G3 and G5, in every mode, quick included.
 
 ## Step 2: domain rounds
 

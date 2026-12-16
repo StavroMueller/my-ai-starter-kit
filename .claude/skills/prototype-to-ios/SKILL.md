@@ -122,7 +122,8 @@ For each screen in the plan, in order:
    showing anything.
 4. Show the new screenshot beside its prototype screen, and ask with the question tool: "Looks
    right" or "Change something". A change goes back to step 1 for that screen. "Looks right"
-   marks the screen "Built" in the plan.
+   marks the screen "Built" in the plan and makes a save point, as "Git rules" in the product's
+   `CLAUDE.md` says.
 
 When a screen differs from the prototype on purpose, because the iPhone has its own way to do
 something, such as the back button, tab bar or share sheet, say so beside the screenshot in one

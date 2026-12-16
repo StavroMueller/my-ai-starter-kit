@@ -76,7 +76,7 @@ option on the rest and list it."}}
 
 ## Git rules
 
-{{G1, G2, G3, the screenshot rule}}
+{{G1, G2, G3, the screenshot rule; for an owner who is not technical, the save-point rules from process.md in place of G1, G2 and G3}}
 
 ## Planning
 

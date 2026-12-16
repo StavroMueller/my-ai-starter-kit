@@ -45,6 +45,18 @@ kit. When the request does not say where the product is, ask with the question t
 
 Never ask a person who is not technical to type a path.
 
+The first `git` command on a Mac with neither Xcode nor Apple's command line tools opens a window
+offering to install the tools. Tell the person before you run it: "A window will ask to install
+some free tools from Apple. Click Install, and tell me when it finishes."
+
+## Saving their work
+
+For a person who is not technical, the agent keeps the product's history and the person never
+types a git command. Follow "Git rules" in the product's `CLAUDE.md`. Until `house-rules` has
+written them, follow "Save points, for an owner who is not technical" in
+`.claude/skills/house-rules/references/process.md`: a save point after every change they approve,
+going back without deleting anything, and an optional online backup through GitHub Desktop.
+
 ## Third: pick the skill
 
 | The person says something like | Run |
@@ -53,6 +65,7 @@ Never ask a person who is not technical to type a path.
 | "Keep going", "pick up where we left off", "change the app", "add a screen" | `prototype-to-ios` when the product has `docs/app-plan.md`; it resumes from the plan |
 | "Set up my project", "make the AI follow my rules", "this reads like AI wrote it" | `house-rules` with the product's path |
 | "You got this wrong, don't do it again", a rejection of a piece of work | `house-rules record` |
+| "Undo that", "go back to how it was yesterday", "back up my work", "save this" | "Saving their work" above |
 | "Check my code", "is this any good", "review this" | `holocron-audit` in the product, when the product has it; otherwise `house-rules` first |
 | An Android app, a website or anything else no skill here builds | Say in one plain sentence that this kit has no builder for it yet. Offer `house-rules` so the work that follows keeps to the owner's rules, then do the work directly |
 
