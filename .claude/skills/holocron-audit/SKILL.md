@@ -51,6 +51,13 @@ Do not fix anything during an audit. The audit reports, and the owner picks.
 - **WARN:** departs from a convention.
 - **INFO:** a style point.
 
+## Record the audit
+
+After the report, write the commit the audit read, from `git rev-parse HEAD`, to
+`.claude/holocron-audit.last` in the project, and make sure the project's `.gitignore` lists that
+file. A hook refuses to open a pull request for a technical owner until that file names the
+current commit, so audit again after any new commit.
+
 ## Report format
 
 ```

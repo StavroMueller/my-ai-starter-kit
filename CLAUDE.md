@@ -21,6 +21,12 @@ the product's `CLAUDE.md` under "Working with the owner", "Audience", in the wor
 holding only that section. Do this before running any skill, so the answer survives a session that
 ends early, and every later session in the product reads it.
 
+**Record which product this is.** Write the product folder's full path, on one line, to
+`.claude/product` in this kit. Git ignores that file. The kit's hooks read it to find the product:
+the session start tells you which product was last worked on, where its app stands and who you
+are talking to, and the other hooks guard that product. Rewrite the file whenever the person
+switches products.
+
 For a person who is not technical, every message follows "Audience" in
 `.claude/skills/house-rules/SKILL.md`, from this first exchange on. Never show them a skill name, a
 slash command or a folder path they did not give you. Say what happens next in their terms: "First

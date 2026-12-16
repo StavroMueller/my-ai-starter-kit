@@ -201,8 +201,10 @@ Follow `references/gates.md`:
    project's language. Skip this step when the code rule set is out of scope.
 3. Add the lint rules, guard tests and hooks that the chosen rules call for, in the project's own
    stack.
-4. Add the checks to the pull request workflow.
-5. Run every gate you installed and show the output. Run `/holocron-audit` once on the three
+4. Install the kit's hooks in the target, as "The kit's hooks" in `references/gates.md` says, so
+   they also run when someone opens the product directly, without the kit.
+5. Add the checks to the pull request workflow.
+6. Run every gate you installed and show the output. Run `/holocron-audit` once on the three
    largest source files and report every finding. A gate that fails on code that already
    exists is a finding for the owner: list each failure, and ask whether to fix them now or record
    them in one todo. Do not weaken the gate to get a pass.

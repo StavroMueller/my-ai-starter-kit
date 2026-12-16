@@ -92,6 +92,26 @@ product, open the product in Claude Code and run `/house-rules` with no path.
   scripts/sim.sh            # build, run in the simulator, save screenshots
 ```
 
+## Hooks
+
+The kit runs hooks from `.claude/hooks/` that keep the agent to its rules for the whole session.
+They need Node 20.12 or later. Each one reads from the product's `CLAUDE.md` whether you are
+technical, so what they do follows your answer:
+
+- **For everyone:** each session starts by stating which product you worked on last, how far along
+  its app is and how you like to be spoken to, and does so again after a long conversation is
+  summarized. A message that rejects the work gets the rule written down. The agent cannot tell
+  you about an app change it has not run. It asks before an upload to Apple or the paid developer
+  sign-up.
+- **If you are not technical:** replies that show code, paths or commands are sent back for a plain
+  rewrite unless you asked for that detail. Your Mac shows a notification when the agent is waiting
+  for you. The agent asks before deleting a folder or rewriting published history.
+- **If you are technical:** a pull request waits for a convention audit of the current commit, and
+  every Markdown file written goes through the prose checker.
+
+`house-rules` installs the same hooks in the product, so they also run when you open the product
+directly. `references/gates.md` in that skill lists each hook.
+
 ## The prose checker
 
 ```bash
