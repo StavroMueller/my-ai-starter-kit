@@ -116,7 +116,9 @@ Ask the audience question first and alone, then the other three in one round.
 
 0. **Are you technical?** "Yes: I write or read code" or "No: I own the product but do not work in
    the code". Write the answer to `CLAUDE.md` under "Working with {owner}", "Audience", before the
-   next question, and follow "Audience" below for the rest of the interview.
+   next question, and follow "Audience" below for the rest of the interview. When this
+   conversation or an "Audience" section already in the target's `CLAUDE.md` has settled the
+   answer, keep it and do not ask again.
 1. **What is being built?** A product people sign in to; a marketing or personal site; a toy or a
    game; an iPhone app; a library, a command-line tool or an API. This picks the register and
    switches the conditional questions on or off. "An iPhone app" switches on G7 in

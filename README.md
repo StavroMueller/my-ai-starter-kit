@@ -7,17 +7,15 @@ This starter kit is for building apps with a coding agent. The kit holds three s
 
 ## From a prototype to an iPhone app
 
-You need a Mac. You do not need to know how to code. Open this kit in Claude Code and run:
+You need a Mac. You do not need to know how to code. Open this kit in Claude Code and say what you
+want, such as "I want to turn my prototype into an iPhone app". You do not need any of the commands
+below; `CLAUDE.md` tells the agent which skill fits what you asked.
 
-```
-/house-rules ../my-prototype
-/prototype-to-ios ../my-prototype
-```
-
-The first command asks how you like to work, including whether you are technical. The second reads
-your prototype: a clickable web page, screenshots or sketches, or a written description. It writes
-a plan of the screens for you to approve, then builds the app one screen at a time and shows each
-screen running on a simulated iPhone on your Mac.
+The agent asks first whether you are technical, then where your prototype is: drag its folder into
+the window, paste a link, or say you have none yet. It asks a few questions about how you like to
+work, then reads your prototype: a clickable web page, screenshots or sketches, or a written
+description. It writes a plan of the screens for you to approve, then builds the app one screen at a
+time and shows each screen running on a simulated iPhone on your Mac.
 
 You can stay in the simulator as long as you like. When you want, the same skill walks you through
 putting the app on your own iPhone, then sending it to testers through TestFlight.

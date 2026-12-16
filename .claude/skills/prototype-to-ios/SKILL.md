@@ -39,6 +39,17 @@ product unless it is this kit. Every path below is inside the product's folder, 
    through the fix one step at a time from "Setting up the Mac" in `references/stages.md`, and wait
    for "done" after each step.
 
+## Picking up again
+
+When `docs/app-plan.md` already exists, the owner has been here before. Skip Steps 1 to 3. Run
+`scripts/sim.sh walk <product>/ios` and show the screenshots, so the owner sees where the app
+stands, then:
+
+- With no new request, build the first screen marked "Not built", through Step 4.
+- For a change or a new screen, write it into the plan first, show the owner the changed lines,
+  then build it through Step 4.
+- For the iPhone or testers, go to Step 5.
+
 ## Step 1: read the prototype
 
 Find the prototype: ask where it is when the repository does not make it obvious. Work from the
@@ -62,7 +73,8 @@ When the prototype mixes forms, use all of them, and say which one won where two
 Write `docs/app-plan.md` in plain words, using the owner's own names for things:
 
 - **Screens**, in the order a new user meets them. For each one: what is on it, what each tap does,
-  and the prototype screenshot or sketch it comes from.
+  the prototype screenshot or sketch it comes from, and a status: "Not built" until the owner says
+  "Looks right" in Step 4, then "Built".
 - **What the app remembers** between launches: the things a person adds, changes or saves.
 - **Left out of the first version**: anything in the prototype that needs an account, a server,
   payments, notifications or another app. Each line says what it would take.
@@ -107,7 +119,8 @@ For each screen in the plan, in order:
    per screen to `ios/screenshots/`. A failed walkthrough is a broken screen: fix it before
    showing anything.
 4. Show the new screenshot beside its prototype screen, and ask with the question tool: "Looks
-   right" or "Change something". A change goes back to step 1 for that screen.
+   right" or "Change something". A change goes back to step 1 for that screen. "Looks right"
+   marks the screen "Built" in the plan.
 
 When a screen differs from the prototype on purpose, because the iPhone has its own way to do
 something, such as the back button, tab bar or share sheet, say so beside the screenshot in one
