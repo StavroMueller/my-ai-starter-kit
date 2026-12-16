@@ -102,7 +102,7 @@ Limits on the tooling, written when G4 is "Yes":
 
 ### G7. Swift agents
 
-- Skip unless the project builds with Swift.
+- Skip unless the project builds with Swift, or the scope answer is "An iPhone app".
 - **Question:** "Should Swift work run through the swift-engineering plugin's agents?"
 - **Yes, the plugin** (recommended for any Swift app): the plugin ships four agents and the Swift
   skills they load. Before writing the rule, read the plugin's README at

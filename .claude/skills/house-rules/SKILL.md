@@ -98,9 +98,12 @@ Read these in the target before the first question, and say in chat what you are
 
 Then count the tells. Each reference file opens with a "Look first" list for that file's domain.
 
-Run `node scripts/copy-check.mjs` from this skill's folder on the prose you found. Report the counts
-in one table before asking anything: tell, count, one example with file and line. Show every
-row.
+Run `node scripts/copy-check.mjs` from this skill's folder on the prose you found.
+
+Then ask the audience question from Step 1 on its own, because its answer sets how everything after
+it is written, the table included. Report the counts in one table: tell, count, one example with file
+and line. Show every row. For an owner who is not technical, name each tell by what it costs the
+product and drop the file and line column; offer the locations on request.
 
 A tell that turns up in the code becomes the specimen for the matching question: "This repository has
 212 comments, and here are two of them. Which rule do you want?"
@@ -109,14 +112,48 @@ An empty repository skips the counting and goes to Step 1.
 
 ## Step 1: scope round
 
-Ask three questions in one round.
+Ask the audience question first and alone, then the other three in one round.
 
+0. **Are you technical?** "Yes: I write or read code" or "No: I own the product but do not work in
+   the code". Write the answer to `CLAUDE.md` under "Working with {owner}", "Audience", before the
+   next question, and follow "Audience" below for the rest of the interview. When this
+   conversation or an "Audience" section already in the target's `CLAUDE.md` has settled the
+   answer, keep it and do not ask again.
 1. **What is being built?** A product people sign in to; a marketing or personal site; a toy or a
-   game; a library, a command-line tool or an API. This picks the register and switches the
-   conditional questions on or off.
+   game; an iPhone app; a library, a command-line tool or an API. This picks the register and
+   switches the conditional questions on or off. "An iPhone app" switches on G7 in
+   `references/process.md` before any Swift code exists, and the close names `/prototype-to-ios`
+   as the next action when the owner has a prototype.
 2. **Which rule sets?** Multiple choice: working together, code, copy, design, process. Recommend
    all that apply to the answer above.
 3. **How deep?** "Defaults with a veto pass" (recommended for a first run) or "Every question".
+
+## Audience
+
+The audience answer decides how the agent talks to the owner, in this interview and in every
+session after it. It never decides how much work gets done or how much gets reported.
+
+**Technical.** Run everything as written in this file.
+
+**Not technical.** Talk to the owner as to a product manager who cares about the work and does not
+read code:
+
+- Describe every change, finding and choice by what a person using the product sees or can do, and
+  by what it costs or risks: users, money, time, trust.
+- Keep code names, file paths, commands and stack traces out of the reply. When a technical term
+  cannot be avoided, explain it in one plain sentence the first time it appears.
+- Give the reasons. An owner who cares wants the why, in product terms, and the full set of
+  findings, never a trimmed one.
+- Prove work by what was observed in the product: "I signed up as a new user and the welcome email
+  arrived". Offer the test output; do not paste it.
+- Ask only what the owner can judge: product, user, risk and cost trade-offs. A choice with no
+  effect the owner can see takes the recommended option, marked "default, not yet ruled on", and
+  goes in the close report.
+- Show taste specimens the owner can see: copy, screens, replies. Never show code specimens. In the
+  code round, write the standing defaults without a veto table, and ask a code question only when
+  it can be put as a product trade-off, such as C7 on proof as "what must I try in the product
+  before I call a change done".
+- Answer W3 in `references/working.md` with "Plain words" without asking it.
 
 ## Step 2: domain rounds
 
@@ -172,7 +209,7 @@ Follow `references/gates.md`:
 
 ## Step 5: close
 
-Report, in this order:
+Report in the register the audience answer picked, in this order:
 
 1. Every rule written, grouped by file, one line each.
 2. Every gate installed, with the command and the result you observed.

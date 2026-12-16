@@ -1,18 +1,37 @@
 # my-ai-starter-kit
 
-This starter kit is for building apps with a coding agent. The kit holds one skill, `house-rules`, which
-interviews you and writes the rule files an agent reads on every run, and a second,
-`holocron-audit`, which checks code against the conventions the interview wrote down.
+This starter kit is for building apps with a coding agent. The kit holds three skills:
+`house-rules`, which interviews you and writes the rule files an agent reads on every run;
+`holocron-audit`, which checks code against the conventions the interview wrote down; and
+`prototype-to-ios`, which turns a prototype into a working iPhone app.
 
-## What the skill does
+## From a prototype to an iPhone app
+
+You need a Mac. You do not need to know how to code. Open this kit in Claude Code and say what you
+want, such as "I want to turn my prototype into an iPhone app". You do not need any of the commands
+below; `CLAUDE.md` tells the agent which skill fits what you asked.
+
+The agent asks first whether you are technical, then where your prototype is: drag its folder into
+the window, paste a link, or say you have none yet. It asks a few questions about how you like to
+work, then reads your prototype: a clickable web page, screenshots or sketches, or a written
+description. It writes a plan of the screens for you to approve, then builds the app one screen at a
+time and shows each screen running on a simulated iPhone on your Mac.
+
+You can stay in the simulator as long as you like. When you want, the same skill walks you through
+putting the app on your own iPhone, then sending it to testers through TestFlight.
+
+## What house-rules does
 
 1. Reads the repository and counts the tells of generated work in the code, the copy and the
    design.
-2. Asks targeted questions. Choices come as clickable options with the recommended one first, and
+2. Asks first whether you are technical. When you are not, the agent talks to you as to a product
+   manager: every change and choice put as what people using the product see, with no code
+   names, and the answer is written into `CLAUDE.md` so every later session talks the same way.
+3. Asks targeted questions. Choices come as clickable options with the recommended one first, and
    taste questions show two real specimens side by side.
-3. Writes `CLAUDE.md`, `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` from your answers.
-4. Installs the checks that enforce the rules, runs them and shows the output.
-5. Installs `holocron-audit` with a checklist built from your code answers.
+4. Writes `CLAUDE.md`, `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` from your answers.
+5. Installs the checks that enforce the rules, runs them and shows the output.
+6. Installs `holocron-audit` with a checklist built from your code answers.
 
 The default answers come from rulings recorded across four projects: a fashion show management
 platform, a personal site and résumé, a browser fishing toy and a photography site.
@@ -42,6 +61,7 @@ product, open the product in Claude Code and run `/house-rules` with no path.
 | `/house-rules code` | One domain: `code`, `copy`, `design`, `working` or `process` |
 | `/house-rules record` | Write down one ruling after you reject a piece of work |
 | `/holocron-audit` | Audit recent changes against the checklist; also takes a path or `--full` |
+| `/prototype-to-ios` | Turn a prototype into an iPhone app; also takes the product's path |
 
 ## What is in the skill
 
@@ -62,6 +82,14 @@ product, open the product in Claude Code and run `/house-rules` with no path.
 .claude/skills/holocron-audit/
   SKILL.md                  # how the audit runs and reports
   conventions.md            # the checklist, rewritten per project by house-rules
+```
+
+```
+.claude/skills/prototype-to-ios/
+  SKILL.md                  # prototype to plan to app, one screen at a time
+  references/stages.md      # Mac setup, your own iPhone, TestFlight
+  template/                 # an empty SwiftUI app with a walkthrough test
+  scripts/sim.sh            # build, run in the simulator, save screenshots
 ```
 
 ## The prose checker
