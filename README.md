@@ -1,10 +1,28 @@
 # my-ai-starter-kit
 
-This starter kit is for building apps with a coding agent. The kit holds one skill, `house-rules`, which
-interviews you and writes the rule files an agent reads on every run, and a second,
-`holocron-audit`, which checks code against the conventions the interview wrote down.
+This starter kit is for building apps with a coding agent. The kit holds three skills:
+`house-rules`, which interviews you and writes the rule files an agent reads on every run;
+`holocron-audit`, which checks code against the conventions the interview wrote down; and
+`prototype-to-ios`, which turns a prototype into a working iPhone app.
 
-## What the skill does
+## From a prototype to an iPhone app
+
+You need a Mac. You do not need to know how to code. Open this kit in Claude Code and run:
+
+```
+/house-rules ../my-prototype
+/prototype-to-ios ../my-prototype
+```
+
+The first command asks how you like to work, including whether you are technical. The second reads
+your prototype: a clickable web page, screenshots or sketches, or a written description. It writes
+a plan of the screens for you to approve, then builds the app one screen at a time and shows each
+screen running on a simulated iPhone on your Mac.
+
+You can stay in the simulator as long as you like. When you want, the same skill walks you through
+putting the app on your own iPhone, then sending it to testers through TestFlight.
+
+## What house-rules does
 
 1. Reads the repository and counts the tells of generated work in the code, the copy and the
    design.
@@ -45,6 +63,7 @@ product, open the product in Claude Code and run `/house-rules` with no path.
 | `/house-rules code` | One domain: `code`, `copy`, `design`, `working` or `process` |
 | `/house-rules record` | Write down one ruling after you reject a piece of work |
 | `/holocron-audit` | Audit recent changes against the checklist; also takes a path or `--full` |
+| `/prototype-to-ios` | Turn a prototype into an iPhone app; also takes the product's path |
 
 ## What is in the skill
 
@@ -65,6 +84,14 @@ product, open the product in Claude Code and run `/house-rules` with no path.
 .claude/skills/holocron-audit/
   SKILL.md                  # how the audit runs and reports
   conventions.md            # the checklist, rewritten per project by house-rules
+```
+
+```
+.claude/skills/prototype-to-ios/
+  SKILL.md                  # prototype to plan to app, one screen at a time
+  references/stages.md      # Mac setup, your own iPhone, TestFlight
+  template/                 # an empty SwiftUI app with a walkthrough test
+  scripts/sim.sh            # build, run in the simulator, save screenshots
 ```
 
 ## The prose checker

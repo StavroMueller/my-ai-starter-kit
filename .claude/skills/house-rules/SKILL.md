@@ -118,8 +118,10 @@ Ask the audience question first and alone, then the other three in one round.
    the code". Write the answer to `CLAUDE.md` under "Working with {owner}", "Audience", before the
    next question, and follow "Audience" below for the rest of the interview.
 1. **What is being built?** A product people sign in to; a marketing or personal site; a toy or a
-   game; a library, a command-line tool or an API. This picks the register and switches the
-   conditional questions on or off.
+   game; an iPhone app; a library, a command-line tool or an API. This picks the register and
+   switches the conditional questions on or off. "An iPhone app" switches on G7 in
+   `references/process.md` before any Swift code exists, and the close names `/prototype-to-ios`
+   as the next action when the owner has a prototype.
 2. **Which rule sets?** Multiple choice: working together, code, copy, design, process. Recommend
    all that apply to the answer above.
 3. **How deep?** "Defaults with a veto pass" (recommended for a first run) or "Every question".
