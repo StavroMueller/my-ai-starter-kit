@@ -3,13 +3,14 @@ import { join, resolve } from "node:path";
 
 export const sessionDir = () => process.env.CLAUDE_PROJECT_DIR || process.cwd();
 
-export function productDir() {
+export function recordedProduct() {
   const pointer = join(sessionDir(), ".claude", "product");
-  if (existsSync(pointer)) {
-    const recorded = readFileSync(pointer, "utf8").trim();
-    if (recorded && existsSync(recorded)) return resolve(recorded);
-  }
-  return sessionDir();
+  return existsSync(pointer) ? readFileSync(pointer, "utf8").trim() : "";
+}
+
+export function productDir() {
+  const recorded = recordedProduct();
+  return recorded && existsSync(recorded) ? resolve(recorded) : sessionDir();
 }
 
 export const isKitSession = () => resolve(productDir()) !== resolve(sessionDir());
@@ -20,7 +21,7 @@ export function readText(path) {
 
 export function audience(product) {
   const rules = readText(join(product, "CLAUDE.md"));
-  const section = rules.split(/^### Audience\s*$/m)[1]?.split(/^#{1,3} /m)[0] ?? "";
+  const section = (rules.split(/^### Audience\s*$/m)[1]?.split(/^#{1,3} /m)[0] ?? "").replace(/\s+/g, " ");
   if (/does not read code/.test(section)) return "not technical";
   if (/reads code/.test(section)) return "technical";
   return null;
