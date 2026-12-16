@@ -29,8 +29,8 @@ putting the app on your own iPhone, then sending it to testers through TestFligh
 
 The agent keeps a history of your project for you. It makes a save point each time you approve a
 change, so you can say "go back to how it was yesterday" and get exactly that, with nothing
-deleted. It also offers to keep a free private copy on GitHub: you approve one sign-in in your browser, and
-from then on the agent backs up every save point by itself.
+deleted. It also offers to keep a free private copy on GitHub, and from then on backs up every save point
+by itself. If GitHub's tool is not set up on your Mac yet, it walks you through signing in once.
 
 ## What house-rules does
 
