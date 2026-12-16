@@ -104,7 +104,7 @@ These apply to anything with an interface. Show one table and take one veto pass
 | No technical notation | No routes, paths, field names, ids or code names on screen. | "the Credits tab on the show page", never the route |
 | No borrowed verbs | | "unlocks", "empowers", "triggers", "surfaces", "drives" |
 | No internal jargon | A term the team coined is not a term the reader uses. | "producing lens" becomes "the label or brand you produce under" |
-| Name a removal with "removed" | A reader does not know what an "off" phrase such as "off the show", "taken off" or "comes off" means. Say "removed from" and name what the person was removed from. | "Anyone with an account is told they are off the show." becomes "Anyone with an account is told they were removed from the show." |
+| Use the exact word for what happens | A vague word leaves the reader guessing what happened to them. "Off" is the usual offender: "off the show", "taken off" and "comes off" could mean removed, hidden, paused or canceled. Name the action the code performs. A setting's own label stays: a switch printed On and Off is turned off. | "Anyone with an account is told they are off the show." becomes "Anyone with an account is told they were removed from the show." |
 
 ## Questions
 
